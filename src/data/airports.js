@@ -1,56 +1,23 @@
 /**
  * 机场数据库统一数据源 (Single Source of Truth)
- * 严格按照用户最新指定的排行榜顺序排序：
- * 1. 隐形人 (yinxingren)
- * 2. 微风网络 Breezenet (breezenet)
- * 3. 灵猫 (lingmao)
- * 4. 浪网 WaveNet (wavenet)
- * 5. 暮光网络 (muguang)
+ * 严格按照用户指定的 1-14 品牌排名顺序排序：
+ * 1. 微风网络 Breezenet (breezenet)
+ * 2. 暮光网络 (muguang)
+ * 3. 飞猫云 (feimaoyun)
+ * 4. 无忧 (wuyou)
+ * 5. 灵猫 (lingmao)
  * 6. 闪跃 FlashLeap (flashleap)
- * 7. 飞猫云 (feimaoyun)
- * 8. 飞V (feiv)
- * 9. 无忧 (wuyou)
- * 10. 萤火虫（Firefly） (firefly)
- * 11. 跨界 (kuajiecloud)
- * 12. 梯子云 LadderCloud (laddercloud)
+ * 7. 萤火虫（Firefly） (firefly)
+ * 8. 跨界 (kuajiecloud)
+ * 9. 隐形人 (yinxingren)
+ * 10. 飞V (feiv)
+ * 11. 梯子云 LadderCloud (laddercloud)
+ * 12. 浪网 WaveNet (wavenet)
  * 13. 灵动云 (lingdongcloud)
  * 14. 全球云 (quanqiuyun)
  */
 
 const airports = [
-  {
-    id: "yinxingren",
-    name: "隐形人",
-    slug: "yinxingren",
-    description: "主打企业级 IEPL 纯专线网络架构，不经公网拥堵节点，晚高峰零丢包。标配 144GB 大流量月付方案，全节点解锁 ChatGPT 与主流流媒体平台，配备专属优惠券 yxr888。",
-    officialUrl: "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
-    affiliateUrl: "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
-    startingPrice: 24,
-    currency: "CNY",
-    coupon: "yxr888",
-    plans: [
-      { name: "纯专线入门版", price: 24, traffic: "144 GB", billingCycle: "月付", description: "IEPL纯专线架构，144GB高流量，专属优惠码 yxr888，晚高峰零丢包" },
-      { name: "纯专线主力版", price: 48, traffic: "350 GB", billingCycle: "月付", description: "350GB大流量，多设备千兆高并发无阻" }
-    ],
-    protocols: ["Shadowsocks", "VLESS", "Hysteria2"],
-    regions: ["中国香港", "日本", "新加坡", "美国", "中国台湾", "欧洲"],
-    deviceLimit: "5台设备同时在线",
-    aiSupport: ["ChatGPT", "Claude", "Gemini Advanced", "Copilot"],
-    streamingSupport: ["Netflix", "Disney+", "YouTube 4K", "TikTok"],
-    advantages: [
-      "企业级 IEPL 纯专线，晚高峰实测零丢包与超低网络抖动",
-      "全节点原生 IP 部署，完美支持 ChatGPT/Claude 等免风控访问",
-      "专属优惠券 yxr888，144GB 充沛月付起步配额"
-    ],
-    disadvantages: [
-      "起步价格为24元，非超低价白菜机场",
-      "未设免费试用通道"
-    ],
-    suitableFor: ["跨国企业办公与外贸出海团队", "AI 大模型高强度交互工作者", "追求绝对稳定不折腾的挑剔用户"],
-    sources: ["隐形人技术规范文档", "实际网络连接压测"],
-    lastVerified: "2026-11-28",
-    testStatus: "tested"
-  },
   {
     id: "breezenet",
     name: "微风网络 Breezenet",
@@ -85,72 +52,6 @@ const airports = [
     testStatus: "tested"
   },
   {
-    id: "lingmao",
-    name: "灵猫",
-    slug: "lingmao",
-    description: "全节点采用 IPLC 跨境物理内网专线接入，不经过公网 GFW 审查出口，无视敏感时期网络波动，网络抖动控制在 2ms 以内的硬核专线机场。",
-    officialUrl: "https://vip02.civetaff.com/#/?code=SXY8qyrG",
-    affiliateUrl: "https://vip02.civetaff.com/#/?code=SXY8qyrG",
-    startingPrice: 25,
-    currency: "CNY",
-    coupon: "",
-    plans: [
-      { name: "IPLC专线版", price: 25, traffic: "150 GB", billingCycle: "月付", description: "全IPLC内网专线穿透，150GB高速配额，低抖动零丢包" },
-      { name: "旗舰大流量版", price: 48, traffic: "350 GB", billingCycle: "月付", description: "350GB大流量专线保障，适合外贸高并发与企业研发" }
-    ],
-    protocols: ["Shadowsocks", "Trojan"],
-    regions: ["中国香港", "日本", "新加坡", "美国", "韩国", "德国"],
-    deviceLimit: "5台设备并发",
-    aiSupport: ["ChatGPT", "Claude", "Gemini Advanced", "GitHub Copilot"],
-    streamingSupport: ["Netflix", "Disney+", "YouTube 4K", "HBO Max"],
-    advantages: [
-      "全 IPLC 内网专线，真正做到特殊敏感时期零失联",
-      "极低的网络抖动与近乎为零的丢包率",
-      "纯净商用原生 IP，AI 工具与跨国外贸登录极佳"
-    ],
-    disadvantages: [
-      "物理专线采购成本高，因此起步价格在25元",
-      "暂无免费试用体验通道"
-    ],
-    suitableFor: ["跨国外贸出海企业团队", "外服竞技游戏联机玩家", "对网络稳定性要求苛刻的商务人士"],
-    sources: ["灵猫技术白皮书", "网络监控板数据"],
-    lastVerified: "2026-11-28",
-    testStatus: "tested"
-  },
-  {
-    id: "wavenet",
-    name: "浪网 WaveNet",
-    slug: "wavenet",
-    description: "自研客户端深度优化线路服务商，针对不同宽带运营商进行了底层调优。无论是电信、联通还是移动，均能实现就近高速接入，综合评分极高。",
-    officialUrl: "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
-    affiliateUrl: "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
-    startingPrice: 30,
-    currency: "CNY",
-    coupon: "",
-    plans: [
-      { name: "自研优化版", price: 30, traffic: "150 GB", billingCycle: "月付", description: "自研客户端优化线路，150GB高可用流量，全节点解锁" },
-      { name: "自研旗舰版", price: 58, traffic: "360 GB", billingCycle: "月付", description: "360GB超大配额，专线高速通道与专属技术支持" }
-    ],
-    protocols: ["Shadowsocks", "VLESS", "Trojan"],
-    regions: ["中国香港", "日本", "新加坡", "美国", "中国台湾", "欧洲"],
-    deviceLimit: "5台设备",
-    aiSupport: ["ChatGPT", "Claude", "Gemini Advanced"],
-    streamingSupport: ["Netflix", "Disney+", "YouTube 4K", "TikTok"],
-    advantages: [
-      "专属优化链路，对移动等易劣化宽带有针对性提升",
-      "全节点流媒体与主流 AI 原生双向解锁",
-      "运营历史长，客户服务口碑良好"
-    ],
-    disadvantages: [
-      "起步门槛稍偏向中端（30元起）",
-      "没有小额短期体验包"
-    ],
-    suitableFor: ["对网络连接品质有较高要求的专业人士", "家庭多终端出海", "移动/联通宽带用户"],
-    sources: ["浪网技术说明文档", "实际网络连接跟踪"],
-    lastVerified: "2026-11-28",
-    testStatus: "official-data"
-  },
-  {
     id: "muguang",
     name: "暮光网络",
     slug: "muguang",
@@ -180,39 +81,6 @@ const airports = [
     ],
     suitableFor: ["追求全天候不卡顿的办公群体", "4K 高清流媒体爱好者", "跨国网课学习者"],
     sources: ["暮光网络用户中心", "公开节点监控"],
-    lastVerified: "2026-11-28",
-    testStatus: "official-data"
-  },
-  {
-    id: "flashleap",
-    name: "闪跃 FlashLeap",
-    slug: "flashleap",
-    description: "主打极致低延迟的纯专线高端服务，全链路深度优化，针对亚太主要机房进行专门路由调优，拥有专属优惠码 shanyue。",
-    officialUrl: "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
-    affiliateUrl: "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
-    startingPrice: 24,
-    currency: "CNY",
-    coupon: "shanyue",
-    plans: [
-      { name: "纯专线入门版", price: 24, traffic: "150 GB", billingCycle: "月付", description: "150GB专线高速流量，专属优惠券 shanyue，多线BGP入口" },
-      { name: "纯专线进阶版", price: 46, traffic: "360 GB", billingCycle: "月付", description: "360GB大容量纯专线，千兆独享端口体验" }
-    ],
-    protocols: ["Shadowsocks", "VLESS"],
-    regions: ["中国香港", "日本", "新加坡", "美国", "中国台湾"],
-    deviceLimit: "5台设备",
-    aiSupport: ["ChatGPT", "Claude", "Gemini", "Perplexity"],
-    streamingSupport: ["Netflix", "Disney+", "YouTube Premium", "AbemaTV"],
-    advantages: [
-      "纯专线传输，香港与日本节点平均延迟低于 30ms",
-      "专属折扣码 shanyue 享有订购特惠",
-      "大带宽突发吞吐高，拖拽 4K 进度条秒缓冲"
-    ],
-    disadvantages: [
-      "没有百元以下极低廉年付方案",
-      "节点偏重常用亚太热门地区"
-    ],
-    suitableFor: ["追求极限低延迟的技术工程师", "4K 流媒体高保真影音爱好者", "多设备重度出海用户"],
-    sources: ["闪跃服务状态监控", "官方公告"],
     lastVerified: "2026-11-28",
     testStatus: "official-data"
   },
@@ -250,39 +118,6 @@ const airports = [
     testStatus: "tested"
   },
   {
-    id: "feiv",
-    name: "飞V",
-    slug: "feiv",
-    description: "以极低门槛和罕见的不限时套餐为核心特色，月付仅需 ￥4.9 起，同时支持按需购买不限时流量，是极度低预算人群与轻度备用用户的绝佳福音。",
-    officialUrl: "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
-    affiliateUrl: "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
-    startingPrice: 4.9,
-    currency: "CNY",
-    coupon: "",
-    plans: [
-      { name: "轻量入门版", price: 4.9, traffic: "100 GB", billingCycle: "月付", description: "¥4.9超低起步价，100GB月付流量，试错成本极低" },
-      { name: "不限时海量版", price: 29, traffic: "200 GB", billingCycle: "不限时", description: "200GB永久不过期流量，适合偶尔翻墙查资料备用" }
-    ],
-    protocols: ["Shadowsocks", "VLESS"],
-    regions: ["中国香港", "日本", "新加坡", "美国"],
-    deviceLimit: "2-3台设备",
-    aiSupport: ["ChatGPT基础网页"],
-    streamingSupport: ["YouTube 1080P/4K", "Netflix常用解锁"],
-    advantages: [
-      "全网罕见 ￥4.9/月超低起步价，试错成本接近于零",
-      "提供不限时永久流量套餐，极其适合低频偶发使用者",
-      "一键导入常用客户端，配置简易"
-    ],
-    disadvantages: [
-      "采用公网优化线路，敏感时期偶有延迟波动",
-      "设备连接数限制较少（2-3台）"
-    ],
-    suitableFor: ["极度追求低价的预算敏感型群体", "长期备用防失联第二梯子", "低频偶尔查资料者"],
-    sources: ["飞V套餐详情页", "公共测试通道"],
-    lastVerified: "2026-11-28",
-    testStatus: "official-data"
-  },
-  {
     id: "wuyou",
     name: "无忧",
     slug: "wuyou",
@@ -312,6 +147,72 @@ const airports = [
     ],
     suitableFor: ["第一次接触机场节点的新手小白", "不想花时间研究复杂配置的用户", "日常轻度办公人员"],
     sources: ["无忧官方知识库", "服务条款"],
+    lastVerified: "2026-11-28",
+    testStatus: "official-data"
+  },
+  {
+    id: "lingmao",
+    name: "灵猫",
+    slug: "lingmao",
+    description: "全节点采用 IPLC 跨境物理内网专线接入，不经过公网 GFW 审查出口，无视敏感时期网络波动，网络抖动控制在 2ms 以内的硬核专线机场。",
+    officialUrl: "https://vip02.civetaff.com/#/?code=SXY8qyrG",
+    affiliateUrl: "https://vip02.civetaff.com/#/?code=SXY8qyrG",
+    startingPrice: 25,
+    currency: "CNY",
+    coupon: "",
+    plans: [
+      { name: "IPLC专线版", price: 25, traffic: "150 GB", billingCycle: "月付", description: "全IPLC内网专线穿透，150GB高速配额，低抖动零丢包" },
+      { name: "旗舰大流量版", price: 48, traffic: "350 GB", billingCycle: "月付", description: "350GB大流量专线保障，适合外贸高并发与企业研发" }
+    ],
+    protocols: ["Shadowsocks", "Trojan"],
+    regions: ["中国香港", "日本", "新加坡", "美国", "韩国", "德国"],
+    deviceLimit: "5台设备并发",
+    aiSupport: ["ChatGPT", "Claude", "Gemini Advanced", "GitHub Copilot"],
+    streamingSupport: ["Netflix", "Disney+", "YouTube 4K", "HBO Max"],
+    advantages: [
+      "全 IPLC 内网专线，真正做到特殊敏感时期零失联",
+      "极低的网络抖动与近乎为零的丢包率",
+      "纯净商用原生 IP，AI 工具与跨国外贸登录极佳"
+    ],
+    disadvantages: [
+      "物理专线采购成本高，因此起步价格在25元",
+      "暂无免费试用体验通道"
+    ],
+    suitableFor: ["跨国外贸出海企业团队", "外服竞技游戏联机玩家", "对网络稳定性要求苛刻的商务人士"],
+    sources: ["灵猫技术白皮书", "网络监控板数据"],
+    lastVerified: "2026-11-28",
+    testStatus: "tested"
+  },
+  {
+    id: "flashleap",
+    name: "闪跃 FlashLeap",
+    slug: "flashleap",
+    description: "主打极致低延迟的纯专线高端服务，全链路深度优化，针对亚太主要机房进行专门路由调优，拥有专属优惠码 shanyue。",
+    officialUrl: "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
+    affiliateUrl: "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
+    startingPrice: 24,
+    currency: "CNY",
+    coupon: "shanyue",
+    plans: [
+      { name: "纯专线入门版", price: 24, traffic: "150 GB", billingCycle: "月付", description: "150GB专线高速流量，专属优惠券 shanyue，多线BGP入口" },
+      { name: "纯专线进阶版", price: 46, traffic: "360 GB", billingCycle: "月付", description: "360GB大容量纯专线，千兆独享端口体验" }
+    ],
+    protocols: ["Shadowsocks", "VLESS"],
+    regions: ["中国香港", "日本", "新加坡", "美国", "中国台湾"],
+    deviceLimit: "5台设备",
+    aiSupport: ["ChatGPT", "Claude", "Gemini", "Perplexity"],
+    streamingSupport: ["Netflix", "Disney+", "YouTube Premium", "AbemaTV"],
+    advantages: [
+      "纯专线传输，香港与日本节点平均延迟低于 30ms",
+      "专属折扣码 shanyue 享有订购特惠",
+      "大带宽突发吞吐高，拖拽 4K 进度条秒缓冲"
+    ],
+    disadvantages: [
+      "没有百元以下极低廉年付方案",
+      "节点偏重常用亚太热门地区"
+    ],
+    suitableFor: ["追求极限低延迟的技术工程师", "4K 流媒体高保真影音爱好者", "多设备重度出海用户"],
+    sources: ["闪跃服务状态监控", "官方公告"],
     lastVerified: "2026-11-28",
     testStatus: "official-data"
   },
@@ -382,6 +283,72 @@ const airports = [
     testStatus: "official-data"
   },
   {
+    id: "yinxingren",
+    name: "隐形人",
+    slug: "yinxingren",
+    description: "主打企业级 IEPL 纯专线网络架构，不经公网拥堵节点，晚高峰零丢包。标配 144GB 大流量月付方案，全节点解锁 ChatGPT 与主流流媒体平台，配备专属优惠券 yxr888。",
+    officialUrl: "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+    affiliateUrl: "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+    startingPrice: 24,
+    currency: "CNY",
+    coupon: "yxr888",
+    plans: [
+      { name: "纯专线入门版", price: 24, traffic: "144 GB", billingCycle: "月付", description: "IEPL纯专线架构，144GB高流量，专属优惠码 yxr888，晚高峰零丢包" },
+      { name: "纯专线主力版", price: 48, traffic: "350 GB", billingCycle: "月付", description: "350GB大流量，多设备千兆高并发无阻" }
+    ],
+    protocols: ["Shadowsocks", "VLESS", "Hysteria2"],
+    regions: ["中国香港", "日本", "新加坡", "美国", "中国台湾", "欧洲"],
+    deviceLimit: "5台设备同时在线",
+    aiSupport: ["ChatGPT", "Claude", "Gemini Advanced", "Copilot"],
+    streamingSupport: ["Netflix", "Disney+", "YouTube 4K", "TikTok"],
+    advantages: [
+      "企业级 IEPL 纯专线，晚高峰实测零丢包与超低网络抖动",
+      "全节点原生 IP 部署，完美支持 ChatGPT/Claude 等免风控访问",
+      "专属优惠券 yxr888，144GB 充沛月付起步配额"
+    ],
+    disadvantages: [
+      "起步价格为24元，非超低价白菜机场",
+      "未设免费试用通道"
+    ],
+    suitableFor: ["跨国企业办公与外贸出海团队", "AI 大模型高强度交互工作者", "追求绝对稳定不折腾的挑剔用户"],
+    sources: ["隐形人技术规范文档", "实际网络连接压测"],
+    lastVerified: "2026-11-28",
+    testStatus: "tested"
+  },
+  {
+    id: "feiv",
+    name: "飞V",
+    slug: "feiv",
+    description: "以极低门槛和罕见的不限时套餐为核心特色，月付仅需 ￥4.9 起，同时支持按需购买不限时流量，是极度低预算人群与轻度备用用户的绝佳福音。",
+    officialUrl: "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
+    affiliateUrl: "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
+    startingPrice: 4.9,
+    currency: "CNY",
+    coupon: "",
+    plans: [
+      { name: "轻量入门版", price: 4.9, traffic: "100 GB", billingCycle: "月付", description: "¥4.9超低起步价，100GB月付流量，试错成本极低" },
+      { name: "不限时海量版", price: 29, traffic: "200 GB", billingCycle: "不限时", description: "200GB永久不过期流量，适合偶尔翻墙查资料备用" }
+    ],
+    protocols: ["Shadowsocks", "VLESS"],
+    regions: ["中国香港", "日本", "新加坡", "美国"],
+    deviceLimit: "2-3台设备",
+    aiSupport: ["ChatGPT基础网页"],
+    streamingSupport: ["YouTube 1080P/4K", "Netflix常用解锁"],
+    advantages: [
+      "全网罕见 ￥4.9/月超低起步价，试错成本接近于零",
+      "提供不限时永久流量套餐，极其适合低频偶发使用者",
+      "一键导入常用客户端，配置简易"
+    ],
+    disadvantages: [
+      "采用公网优化线路，敏感时期偶有延迟波动",
+      "设备连接数限制较少（2-3台）"
+    ],
+    suitableFor: ["极度追求低价的预算敏感型群体", "长期备用防失联第二梯子", "低频偶尔查资料者"],
+    sources: ["飞V套餐详情页", "公共测试通道"],
+    lastVerified: "2026-11-28",
+    testStatus: "official-data"
+  },
+  {
     id: "laddercloud",
     name: "梯子云 LadderCloud",
     slug: "laddercloud",
@@ -411,6 +378,39 @@ const airports = [
     ],
     suitableFor: ["日常办公与多设备家庭", "日常办公与学术出海人群", "主流流媒体观众"],
     sources: ["梯子云用户门户", "网络监控"],
+    lastVerified: "2026-11-28",
+    testStatus: "official-data"
+  },
+  {
+    id: "wavenet",
+    name: "浪网 WaveNet",
+    slug: "wavenet",
+    description: "自研客户端深度优化线路服务商，针对不同宽带运营商进行了底层调优。无论是电信、联通还是移动，均能实现就近高速接入，综合评分极高。",
+    officialUrl: "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
+    affiliateUrl: "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
+    startingPrice: 30,
+    currency: "CNY",
+    coupon: "",
+    plans: [
+      { name: "自研优化版", price: 30, traffic: "150 GB", billingCycle: "月付", description: "自研客户端优化线路，150GB高可用流量，全节点解锁" },
+      { name: "自研旗舰版", price: 58, traffic: "360 GB", billingCycle: "月付", description: "360GB超大配额，专线高速通道与专属技术支持" }
+    ],
+    protocols: ["Shadowsocks", "VLESS", "Trojan"],
+    regions: ["中国香港", "日本", "新加坡", "美国", "中国台湾", "欧洲"],
+    deviceLimit: "5台设备",
+    aiSupport: ["ChatGPT", "Claude", "Gemini Advanced"],
+    streamingSupport: ["Netflix", "Disney+", "YouTube 4K", "TikTok"],
+    advantages: [
+      "专属优化链路，对移动等易劣化宽带有针对性提升",
+      "全节点流媒体与主流 AI 原生双向解锁",
+      "运营历史长，客户服务口碑良好"
+    ],
+    disadvantages: [
+      "起步门槛稍偏向中端（30元起）",
+      "没有小额短期体验包"
+    ],
+    suitableFor: ["对网络连接品质有较高要求的专业人士", "家庭多终端出海", "移动/联通宽带用户"],
+    sources: ["浪网技术说明文档", "实际网络连接跟踪"],
     lastVerified: "2026-11-28",
     testStatus: "official-data"
   },
