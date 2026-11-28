@@ -111,7 +111,6 @@ function renderLayout(opts) {
         <div>
           <div class="logo-text">翻墙者博客</div>
         </div>
-        <span class="logo-tagline">专业机场推荐 · 梯子节点测评</span>
       </a>
 
       <nav class="main-nav" id="main-nav">
