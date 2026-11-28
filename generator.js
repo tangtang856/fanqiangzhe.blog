@@ -227,7 +227,6 @@ function renderLayout(opts) {
             <li><a href="${rel}editorial-policy/index.html">编辑准则与评测机制</a></li>
             <li><a href="${rel}privacy-policy/index.html">隐私权保护政策</a></li>
             <li><a href="${rel}disclaimer/index.html">免责声明与合规准则</a></li>
-            <li><a href="${rel}sitemap.xml">网站地图 (Sitemap)</a></li>
           </ul>
         </div>
       </div>
