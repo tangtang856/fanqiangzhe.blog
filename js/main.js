@@ -44,8 +44,8 @@ function initCompareApp() {
   if (!compareApp || typeof window.AIRPORT_DATABASE === 'undefined') return;
 
   var db = window.AIRPORT_DATABASE;
-  // 默认选中前3家机场
-  var selectedSlugs = ['tag-internet', 'nicecloud', 'kuadao'];
+  // 默认选中新品牌前3家
+  var selectedSlugs = ['breezenet', 'yinxingren', 'feimaoyun'];
 
   var selectorSelect = document.getElementById('compare-select');
   var addBtn = document.getElementById('btn-add-compare');
@@ -126,21 +126,22 @@ function initCompareApp() {
       tableHeadRow.innerHTML = '<th style="width: 160px;">对比维度</th>';
       currentItems.forEach(function (item) {
         var th = document.createElement('th');
-        th.innerHTML = '<div style="font-size: 16px; font-weight: bold;">' + item.name + '</div><div style="font-size: 12px; color: var(--text-muted); font-weight: normal;">' + (item.testStatus === 'tested' ? '已实测' : '官方公开资料') + '</div>';
+        th.innerHTML = '<div style="font-size: 16px; font-weight: bold;">' + item.name + '</div><div style="font-size: 12px; color: var(--text-muted); font-weight: normal;">' + (item.testStatus === 'tested' ? '已核验' : '官方公开资料') + '</div>';
         tableHeadRow.appendChild(th);
       });
     }
 
     // 表体行维度
     var dimensions = [
-      { key: 'startingPrice', label: '起步价格', fn: function (item) { return '￥' + item.startingPrice + ' / 月'; } },
+      { key: 'startingPrice', label: '起步价格', fn: function (item) { return '<span style="color:var(--primary); font-weight:bold;">￥' + item.startingPrice + ' / 月</span>'; } },
+      { key: 'coupon', label: '专属优惠码', fn: function (item) { return item.coupon ? '<span style="color:#be123c; font-weight:bold;">' + item.coupon + '</span>' : '特价无需券'; } },
       { key: 'planTraffic', label: '基础套餐流量', fn: function (item) { return item.plans && item.plans[0] ? item.plans[0].traffic : '尚未核实'; } },
       { key: 'unitPrice', label: '预估单GB成本', fn: function (item) {
         if (!item.plans || !item.plans[0]) return '尚未核实';
         var p = item.plans[0];
         var gb = parseInt(p.traffic);
         if (gb && p.price) {
-          return '约 ￥' + (p.price / gb).toFixed(2) + ' / GB';
+          return '约 ￥' + (p.price / gb).toFixed(3) + ' / GB';
         }
         return '尚未核实';
       }},
@@ -153,9 +154,9 @@ function initCompareApp() {
       { key: 'disadvantages', label: '注意事项/短板', fn: function (item) { return '<ul style="padding-left:16px; margin:0; font-size:13px; color:var(--text-muted);">' + item.disadvantages.map(function(d){return '<li>'+d+'</li>';}).join('') + '</ul>'; } },
       { key: 'suitableFor', label: '最适合人群', fn: function (item) { return item.suitableFor.join('、'); } },
       { key: 'actions', label: '评测与官网', fn: function (item) {
-        return '<div style="display:flex; gap:8px;">' +
-               '<a href="../review/' + item.slug + '/index.html" class="btn-card-detail" style="padding:4px 8px; font-size:12px;">深度评测</a>' +
-               '<a href="../airport/' + item.slug + '/index.html" class="btn-card-go" style="padding:4px 8px; font-size:12px;">资料详情</a>' +
+        return '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+               '<a href="../review/' + item.slug + '/index.html" class="btn-card-detail" style="padding:4px 8px; font-size:12px;">测评</a>' +
+               '<a href="' + item.affiliateUrl + '" target="_blank" rel="noopener noreferrer nofollow" class="btn-card-go" style="padding:4px 8px; font-size:12px;">直达官网</a>' +
                '</div>';
       }}
     ];

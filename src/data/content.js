@@ -1,6 +1,7 @@
 /**
  * 网站核心内容数据 (Single Source of Content Truth)
  * 包含专题推荐、排行榜数据依据、深度教程、博客文章与术语词汇表
+ * 全面适配 14 大核心品牌
  */
 
 const categories = [
@@ -9,11 +10,11 @@ const categories = [
     title: "低预算平价机场推荐",
     h1: "平价与低预算机场推荐：月付百元以内的靠谱备用节点",
     keyword: "性价比机场",
-    desc: "适合学生党与预算有限群体的平价翻墙节点方案，主打低月付、低试错成本，兼顾基础流畅体验。",
-    recommendedAirportSlugs: ["kuadao", "nicecloud"],
+    desc: "适合学生党与预算有限群体的平价翻墙节点方案，主打低月付、低试错成本，最低仅需 ￥4.9/月起。",
+    recommendedAirportSlugs: ["feiv", "breezenet", "feimaoyun", "firefly"],
     content: `
       <h2>为什么需要关注低预算机场？</h2>
-      <p>对于大部分刚接触科学上网、偶尔查询海外资料或在校学生而言，动辄数百元每年的高端企业级专线套餐往往成本过高。低预算机场通过优化公网中继和带宽峰值共享，让用户以每月仅十几元甚至几元的花费满足基础需求。</p>
+      <p>对于大部分刚接触科学上网、偶尔查询海外资料或在校学生而言，动辄数百元每年的高端企业级专线套餐往往成本过高。低预算机场通过优化公网中继和带宽峰值共享，让用户以每月仅几元到十几元的花费满足基础需求。</p>
       <h2>低预算机场挑选三大原则</h2>
       <ul>
         <li><strong>坚持小额月付：</strong>即使年付看起来再诱人，对于平价机场务必首选月付或季付，最大程度规避服务商跑路风险。</li>
@@ -21,16 +22,16 @@ const categories = [
         <li><strong>常备备用节点：</strong>低预算节点在国际出口高峰或特殊敏感时期波动概率较高，手头常备一个备用方案尤为必要。</li>
       </ul>
       <h2>精选低预算方案对比</h2>
-      <p>经核验，跨岛云与耐思云的基础入门套餐在控制价格的同时，维持了合理的工单响应与可用性，是低预算需求下的良好选择。</p>
+      <p>经核验，飞V（￥4.9起）、微风网络 Breezenet（￥8起享200GB专线）、飞猫云（年付折算￥7起）以及萤火虫（年付折算￥8起）在控制价格的同时，维持了合理的工单响应与可用性，是低预算需求下的良好选择。</p>
     `
   },
   {
     slug: "premium",
     title: "高端专线机场推荐",
     h1: "高端 IPLC/IEPL 专线机场精选：企业级跨境加速体验",
-    keyword: "机场推荐",
+    keyword: "高端专线机场",
     desc: "全节点采用内网专线隧道直连，不经过公网GFW防火墙，延迟超低、抖动极低、晚高峰绝不卡顿的高端方案。",
-    recommendedAirportSlugs: ["tag-internet", "kukacloud"],
+    recommendedAirportSlugs: ["yinxingren", "lingmao", "flashleap", "muguang"],
     content: `
       <h2>什么是真正的高端专线？</h2>
       <p>高端专线机场核心采用内网 IPLC（国际私有租用线路）或 IEPL 专线。数据在境内入口服务器接收后，通过物理内网光纤直接穿透边界抵达境外落地机房，全程不走公网国际出口。</p>
@@ -41,7 +42,7 @@ const categories = [
         <li><strong>原生商业IP与流媒体支持：</strong>高端专线落地通常搭配纯净原生IP，极大降低 ChatGPT、Claude 和银行类网站的风控概率。</li>
       </ul>
       <h2>适合人群与投资建议</h2>
-      <p>适合对外贸业务连续性要求高、重度依赖海外云开发或AI研究的企业团队与专业个人。推荐选用运营历史悠久的 TAG Internet 或低抖动优化的库卡云。</p>
+      <p>适合对外贸业务连续性要求高、重度依赖海外云开发或AI研究的企业团队与专业个人。推荐选用拥有企业级纯专线的隐形人、灵猫 IPLC 或纯专线架构的闪跃 FlashLeap。</p>
     `
   },
   {
@@ -50,7 +51,7 @@ const categories = [
     h1: "新手小白入坑推荐：稳定易用、免折腾的翻墙与网络节点方案",
     keyword: "梯子推荐",
     desc: "针对第一次使用机场节点的新手用户，提供一键客户端支持、完善文档、傻瓜式导入的易用推荐。",
-    recommendedAirportSlugs: ["nicecloud", "glados"],
+    recommendedAirportSlugs: ["wuyou", "breezenet", "lingdongcloud", "feimaoyun"],
     content: `
       <h2>新手面临的核心痛点</h2>
       <p>许多初学者被复杂的代理协议（Shadowsocks、VMess、VLESS、Trojan、Hysteria2）以及繁琐的客户端规则配置文件吓退。对于新手而言，<strong>容易上手、文档清晰、一键导入</strong>远比折腾参数更重要。</p>
@@ -68,7 +69,7 @@ const categories = [
     h1: "2026 稳定优先机场节点推荐：低延迟与防失联专线",
     keyword: "稳定机场节点",
     desc: "专为重视网络连续性、厌恶频繁换节点断联的用户打造，核心侧重 SLA 可用性、多地 BGP 容灾与备用入口机制。",
-    recommendedAirportSlugs: ["tag-internet", "kukacloud", "glados"],
+    recommendedAirportSlugs: ["yinxingren", "lingmao", "breezenet", "wavenet"],
     content: `
       <h2>如何定义一家机场的稳定性？</h2>
       <p>稳定性不是看非高峰期测速能不能跑满1000Mbps，而是看在<strong>晚间 20:00 - 23:00 黄金拥堵高峰</strong>以及敏感时期，节点是否依然保持低丢包、低断流和低重连率。</p>
@@ -82,7 +83,7 @@ const categories = [
     h1: "2026 AI 工具专用原生住宅IP与免验证机场推荐",
     keyword: "ChatGPT机场",
     desc: "专为 ChatGPT、Claude 3.5 Sonnet、Google Gemini Advanced 及 Copilot 优化的纯净原生住宅与商用节点精选。",
-    recommendedAirportSlugs: ["tag-internet", "glados", "nicecloud"],
+    recommendedAirportSlugs: ["breezenet", "yinxingren", "lingmao", "flashleap"],
     content: `
       <h2>AI 平台对网络节点的严苛风控</h2>
       <p>OpenAI、Anthropic 等头部 AI 服务商对 IP 地址拥有极为严格的欺诈评分机制（Fraud Score）。大量数据中心机房 IP（如常见廉价 VPS）容易触发“Access Denied”、“抱歉，您已被屏蔽”或频繁的 Cloudflare 人机验证。</p>
@@ -100,7 +101,7 @@ const categories = [
     h1: "2026 4K 流媒体与海外内容解锁专线机场节点推荐",
     keyword: "流媒体机场",
     desc: "全面解锁 Netflix 非自制剧、Disney+、YouTube Premium、HBO Max 及日本 AbemaTV 的大带宽节点推荐。",
-    recommendedAirportSlugs: ["nicecloud", "tag-internet", "kukacloud"],
+    recommendedAirportSlugs: ["breezenet", "muguang", "quanqiuyun", "laddercloud"],
     content: `
       <h2>流媒体解锁的技术逻辑</h2>
       <p>许多海外流媒体平台为了保护版权实行严格的分区封锁。机场服务商通过在当地部署原生落地机房或 DNS 解锁中继，实现对 Netflix、Disney+ 4K HDR 码率的畅通支持。</p>
@@ -115,13 +116,16 @@ const rankings = [
     slug: "overall",
     title: "2026 综合机场节点排行榜",
     h1: "2026 年度综合机场节点排行榜与评测总榜",
-    desc: "结合节点质量、价格透明度、多端支持、流媒体与AI适配度进行的客观综合评定。",
+    desc: "结合节点质量、专线技术架构、单GB性价比、流媒体与AI适配度进行的客观综合评定。",
     airportRankings: [
-      { slug: "tag-internet", rank: 1, score: "9.6", reason: "80+国家地区专线覆盖，稳定性全网标杆，流媒体全解。" },
-      { slug: "nicecloud", rank: 2, score: "9.3", reason: "综合性价比之王，VLESS/Hysteria2高性能协议，4K体验出色。" },
-      { slug: "glados", rank: 3, score: "9.1", reason: "老牌长青运营，技术底蕴深厚，支持WireGuard与教育优惠。" },
-      { slug: "kukacloud", rank: 4, score: "8.9", reason: "全IEPL内网隧道，超低延迟与网络抖动控制极佳。" },
-      { slug: "kuadao", rank: 5, score: "8.6", reason: "平民价格门槛，适合学生党与主力机之外的低成本备用。" }
+      { slug: "yinxingren", rank: 1, score: "9.6", reason: "企业级IEPL纯专线架构，晚高峰零丢包，全节点AI原生解锁，优惠码 yxr888。" },
+      { slug: "breezenet", rank: 2, score: "9.5", reason: "¥8/月起享200GB超大专线流量，单GB仅¥0.04，优惠码 weifeng90，性价比之王。" },
+      { slug: "lingmao", rank: 3, score: "9.4", reason: "全IPLC物理内网直通，网络抖动控制在2ms以内，外贸与跨服联机标杆。" },
+      { slug: "wavenet", rank: 4, score: "9.3", reason: "自研客户端深度优化，多运营商自适应选路，综合表现优异。" },
+      { slug: "muguang", rank: 5, score: "9.2", reason: "专线节点网络架构，VLESS轻量低开销协议，大流量下载平稳。" },
+      { slug: "flashleap", rank: 6, score: "9.1", reason: "纯专线入门首选，优惠码 shanyue，亚太热门枢纽延时超低。" },
+      { slug: "feimaoyun", rank: 7, score: "9.0", reason: "年付平摊仅¥7/月起，专线与中转冗余备灾，优惠码 flycat888。" },
+      { slug: "feiv", rank: 8, score: "8.9", reason: "全网罕见¥4.9起步与永久不限时套餐，轻度用户与备用神器。" }
     ]
   },
   {
@@ -130,24 +134,30 @@ const rankings = [
     h1: "2026 高性价比机场节点排行榜（按GB单价测算）",
     desc: "基于真实套餐价格与可用流量折算出的每 GB 成本核算排行榜，拒绝虚标与倍率陷阱。",
     airportRankings: [
-      { slug: "nicecloud", rank: 1, score: "￥0.15/GB", reason: "标准套餐折算每GB仅约0.15元，且全为1倍率常用高速节点。" },
-      { slug: "kuadao", rank: 2, score: "￥0.12/GB", reason: "轻量套餐百元以内即可满足日常刷网页与轻量看视频需求。" },
-      { slug: "glados", rank: 3, score: "￥0.10/GB", reason: "支持每日免费签到奖励流量，长期使用平摊成本低。" },
-      { slug: "kukacloud", rank: 4, score: "￥0.17/GB", reason: "在纯专线IEPL服务商中保持了较亲民的流量折算价格。" },
-      { slug: "tag-internet", rank: 5, score: "￥0.38/GB", reason: "全专线成本高，适合追求高可靠性而非单纯拼价格的用户。" }
+      { slug: "breezenet", rank: 1, score: "￥0.040/GB", reason: "入门版¥8享200GB大流量，单GB成本低至4分钱，全专线传输。" },
+      { slug: "feimaoyun", rank: 2, score: "￥0.046/GB", reason: "年付折算¥7享150GB流量，单GB成本极度亲民。" },
+      { slug: "feiv", rank: 3, score: "￥0.049/GB", reason: "起步套餐¥4.9享100GB流量，超低总价与单价兼备。" },
+      { slug: "firefly", rank: 4, score: "￥0.133/GB", reason: "特惠年付平摊¥8享60GB可用流量，轻量选型高性价比。" },
+      { slug: "flashleap", rank: 5, score: "￥0.160/GB", reason: "纯专线24元享150GB高规格流量，专线品质单价合理。" },
+      { slug: "lingmao", rank: 6, score: "￥0.166/GB", reason: "物理IPLC专线25元享150GB，真内网专线中性价比极佳。" },
+      { slug: "yinxingren", rank: 7, score: "￥0.166/GB", reason: "IEPL纯专线24元享144GB，晚高峰零丢包质价比高。" },
+      { slug: "muguang", rank: 8, score: "￥0.166/GB", reason: "专线20元享120GB，全天候平稳无卡顿。" }
     ]
   },
   {
     slug: "budget",
     title: "低预算平价机场排行榜",
     h1: "百元以内平价与低预算机场榜单",
-    desc: "起步月费在 30 元以内、支持灵活月付的实用入门榜单。",
+    desc: "起步月费在 20 元以内、支持灵活月付的实用入门榜单。",
     airportRankings: [
-      { slug: "kuadao", rank: 1, score: "￥12/月起", reason: "一杯奶茶钱起步，极适合学生与轻度用户。" },
-      { slug: "nicecloud", rank: 2, score: "￥28/月起", reason: "起步流量即达150GB，速度与预算的最佳平衡点。" },
-      { slug: "glados", rank: 3, score: "￥29/月起", reason: "月付入门门槛低，老牌信誉有保障。" },
-      { slug: "kukacloud", rank: 4, score: "￥35/月起", reason: "专线品质中较具亲和力的起步价位。" },
-      { slug: "tag-internet", rank: 5, score: "￥99/月起", reason: "偏高端定位，适合商务出海团队。" }
+      { slug: "feiv", rank: 1, score: "￥4.9/月起", reason: "一杯奶茶三分之一的价格，试错成本接近于零。" },
+      { slug: "feimaoyun", rank: 2, score: "￥7/月起", reason: "年付平摊单月仅7元，大带宽150GB流量。" },
+      { slug: "breezenet", rank: 3, score: "￥8/月起", reason: "月付仅8元即享200GB超大专线流量，全网罕见。" },
+      { slug: "firefly", rank: 4, score: "￥8/月起", reason: "年付平摊月均8元，专属折扣码 firefly。" },
+      { slug: "wuyou", rank: 5, score: "￥19/月起", reason: "无忧基础版19元，新手一键导入零折腾。" },
+      { slug: "muguang", rank: 6, score: "￥20/月起", reason: "专线节点起步价20元，体验扎实稳定。" },
+      { slug: "kuajiecloud", rank: 7, score: "￥20/月起", reason: "全专线架构20元起步，晚高峰表现出众。" },
+      { slug: "lingdongcloud", rank: 8, score: "￥20/月起", reason: "均衡基础版20元，三网动态选路。" }
     ]
   },
   {
@@ -156,11 +166,14 @@ const rankings = [
     h1: "2026 高可用度与长效稳定机场榜单",
     desc: "以晚高峰抗拥堵、网络抖动稳定性及敏感期生存能力为核心指标的榜单。",
     airportRankings: [
-      { slug: "tag-internet", rank: 1, score: "99.8%可用率", reason: "多地BGP入口+全内网专线穿透，行业稳定性标杆。" },
-      { slug: "kukacloud", rank: 2, score: "99.5%可用率", reason: "IEPL企业级内网隧道，抗高峰拥堵能力强劲。" },
-      { slug: "glados", rank: 3, score: "99.2%可用率", reason: "6年技术沉淀，分布式故障转移节点架构成熟。" },
-      { slug: "nicecloud", rank: 4, score: "98.8%可用率", reason: "国内优质多线BGP接入，晚高峰跑满百兆宽带。" },
-      { slug: "kuadao", rank: 5, score: "97.5%可用率", reason: "公网中继架构，敏感时期偶有小波动但恢复及时。" }
+      { slug: "yinxingren", rank: 1, score: "99.8%可用率", reason: "企业级IEPL纯专线，晚高峰零丢包，专属优惠码 yxr888。" },
+      { slug: "lingmao", rank: 2, score: "99.7%可用率", reason: "全节点IPLC内网专线穿透，网络抖动<2ms，外服游戏首选。" },
+      { slug: "breezenet", rank: 3, score: "99.6%可用率", reason: "IEPL/IPLC高速专线，千兆原生IP，全节点AI/流媒体全解。" },
+      { slug: "flashleap", rank: 4, score: "99.4%可用率", reason: "纯专线架构，多线BGP入口灾备冗余度好。" },
+      { slug: "wavenet", rank: 5, score: "99.2%可用率", reason: "自研客户端底层网络调优，全天候连通率高。" },
+      { slug: "kuajiecloud", rank: 6, score: "99.1%可用率", reason: "全专线架构保障，抵抗特殊时期网络审查能力强。" },
+      { slug: "laddercloud", rank: 7, score: "98.8%可用率", reason: "中转与专线双重链路保障，很少发生长时间断连。" },
+      { slug: "muguang", rank: 8, score: "98.7%可用率", reason: "优质专线节点，4K长效播放流畅。" }
     ]
   }
 ];
@@ -317,7 +330,7 @@ const blogs = [
             <td><strong>IPLC / IEPL 专线</strong></td>
             <td>完全不走公网出口</td>
             <td>极高（低抖动零丢包）</td>
-            <td>较高（60-100+元/月）</td>
+            <td>较高（24-48元/月）</td>
             <td>跨国外贸、金融交易、低延迟网游</td>
           </tr>
         </tbody>

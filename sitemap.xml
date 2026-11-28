@@ -145,62 +145,170 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://fanqiangzhe.blog/airport/tag-internet/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://fanqiangzhe.blog/airport/breezenet/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://fanqiangzhe.blog/review/tag-internet/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://fanqiangzhe.blog/review/breezenet/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://fanqiangzhe.blog/airport/nicecloud/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://fanqiangzhe.blog/airport/muguang/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://fanqiangzhe.blog/review/nicecloud/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://fanqiangzhe.blog/review/muguang/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://fanqiangzhe.blog/airport/kuadao/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <loc>https://fanqiangzhe.blog/airport/feimaoyun/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://fanqiangzhe.blog/review/kuadao/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <loc>https://fanqiangzhe.blog/review/feimaoyun/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://fanqiangzhe.blog/airport/glados/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <loc>https://fanqiangzhe.blog/airport/wuyou/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://fanqiangzhe.blog/review/glados/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <loc>https://fanqiangzhe.blog/review/wuyou/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://fanqiangzhe.blog/airport/kukacloud/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <loc>https://fanqiangzhe.blog/airport/lingmao/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://fanqiangzhe.blog/review/kukacloud/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <loc>https://fanqiangzhe.blog/review/lingmao/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/airport/flashleap/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/review/flashleap/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/airport/firefly/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/review/firefly/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/airport/kuajiecloud/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/review/kuajiecloud/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/airport/yinxingren/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/review/yinxingren/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/airport/feiv/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/review/feiv/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/airport/laddercloud/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/review/laddercloud/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/airport/wavenet/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/review/wavenet/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/airport/lingdongcloud/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/review/lingdongcloud/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/airport/quanqiuyun/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fanqiangzhe.blog/review/quanqiuyun/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
