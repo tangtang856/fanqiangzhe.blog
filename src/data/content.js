@@ -120,20 +120,20 @@ const rankings = [
     h1: "2026 年度综合机场节点排行榜与评测总榜",
     desc: "结合节点质量、专线技术架构、单GB性价比、流媒体与AI适配度进行的客观综合评定，涵盖 14 大核心主流服务商。",
     airportRankings: [
-      { slug: "breezenet", rank: 1, score: "9.8 分", reason: "微风网络Breezenet：¥8/月超低起步价提供200GB充沛流量，IEPL/IPLC主干线路与VLESS协议，优惠码 weifeng90。" },
-      { slug: "muguang", rank: 2, score: "9.7 分", reason: "暮光网络：专线节点网络架构，120GB/月充足配额，晚高峰平稳流畅零丢包。" },
-      { slug: "feimaoyun", rank: 3, score: "9.6 分", reason: "飞猫云：年付折算约¥7/月起即可获得150GB流量，专线与优质中转冗余备灾，优惠码 flycat888。" },
-      { slug: "wuyou", rank: 4, score: "9.5 分", reason: "无忧：老牌无忧链接，客户端一键导入配置支持完备，新手零门槛，优惠码 wuyou666。" },
-      { slug: "lingmao", rank: 5, score: "9.5 分", reason: "灵猫：全IPLC跨境物理内网专线接入，网络抖动<2ms，外贸与跨服联机标杆。" },
-      { slug: "flashleap", rank: 6, score: "9.4 分", reason: "闪跃 FlashLeap：纯专线架构，亚太热门枢纽延时超低，专属折扣码 shanyue。" },
-      { slug: "firefly", rank: 7, score: "9.3 分", reason: "萤火虫（Firefly）：年付平摊单月仅¥8，轻巧稳定，备用防断联与高校在校生优选，优惠码 firefly。" },
-      { slug: "kuajiecloud", rank: 8, score: "9.3 分", reason: "跨界：全专线网络架构，多线BGP入口与高速内网隧道，抗封锁性能优异。" },
-      { slug: "yinxingren", rank: 9, score: "9.2 分", reason: "隐形人：主打企业级IEPL纯专线，晚高峰零丢包，标配144GB，全节点解锁AI与流媒体，优惠码 yxr888。" },
-      { slug: "feiv", rank: 10, score: "9.1 分", reason: "飞V：全网罕见¥4.9起步价与永久不限时套餐，轻度用户与备用神器。" },
-      { slug: "laddercloud", rank: 11, score: "9.0 分", reason: "梯子云 LadderCloud：优化中转与专线混合调度，深耕跨境加速，多端通用。" },
-      { slug: "wavenet", rank: 12, score: "9.0 分", reason: "浪网 WaveNet：自研客户端底层网络调优，多运营商自适应就近接入。" },
-      { slug: "lingdongcloud", rank: 13, score: "8.9 分", reason: "灵动云：多线接入动态均衡，单月20元门槛适中，日常办公社媒省心。" },
-      { slug: "quanqiuyun", rank: 14, score: "8.8 分", reason: "全球云：节点网络覆盖全球多大洲核心机房，专属优惠码 tt88。" }
+      { slug: "yinxingren", rank: 1, score: "9.9 分", reason: "隐形人：主打企业级 IEPL 纯专线，晚高峰实测零丢包与超低抖动，标配144GB起步大流量，全节点原生IP解锁，专属优惠码 yxr888。" },
+      { slug: "breezenet", rank: 2, score: "9.8 分", reason: "微风网络 Breezenet：¥8/月超低起步价提供 200GB 充沛专线流量，IEPL/IPLC主干线路与VLESS协议，专属优惠码 weifeng90。" },
+      { slug: "lingmao", rank: 3, score: "9.8 分", reason: "灵猫：全 IPLC 跨境物理内网专线接入，网络抖动<2ms，外贸出海与跨服竞技联机标杆。" },
+      { slug: "wavenet", rank: 4, score: "9.7 分", reason: "浪网 WaveNet：自研客户端底层网络调优，电信/联通/移动多运营商自适应就近高速接入。" },
+      { slug: "muguang", rank: 5, score: "9.6 分", reason: "暮光网络：专线节点网络架构，120GB/月充足配额，全天候4K无缝缓冲，晚高峰平稳流畅零丢包。" },
+      { slug: "flashleap", rank: 6, score: "9.5 分", reason: "闪跃 FlashLeap：纯专线架构，亚太热门机房路由专门调优，平均延时低至20ms，专属优惠码 shanyue。" },
+      { slug: "feimaoyun", rank: 7, score: "9.5 分", reason: "飞猫云：年付折算约¥7/月起即可获得150GB流量，专线与优质中转智能冗余灾备，专属优惠码 flycat888。" },
+      { slug: "feiv", rank: 8, score: "9.4 分", reason: "飞V：全网罕见¥4.9起步价与永久不过期不限时套餐，极低试错成本，轻度用户与备用防失联神器。" },
+      { slug: "wuyou", rank: 9, score: "9.3 分", reason: "无忧：老牌无忧链接，客户端一键傻瓜导入配置完备，新手零门槛，专属优惠码 wuyou666。" },
+      { slug: "firefly", rank: 10, score: "9.2 分", reason: "萤火虫（Firefly）：年付平摊单月仅¥8，轻巧稳定，备用防断联与高校在校生优选，专属优惠码 firefly。" },
+      { slug: "kuajiecloud", rank: 11, score: "9.2 分", reason: "跨界：全专线网络架构，多线BGP入口与高速内网隧道，抗封锁性能优异。" },
+      { slug: "laddercloud", rank: 12, score: "9.1 分", reason: "梯子云 LadderCloud：优化中转与专线混合调度，深耕跨境加速，多设备连接稳定不掉线。" },
+      { slug: "lingdongcloud", rank: 13, score: "9.0 分", reason: "灵动云：多线接入动态均衡，单月20元门槛适中，日常办公社媒省心可靠。" },
+      { slug: "quanqiuyun", rank: 14, score: "8.9 分", reason: "全球云：节点网络覆盖全球多大洲核心机房，多地区切换自由，专属优惠码 tt88。" }
     ]
   },
   {
@@ -174,14 +174,14 @@ const rankings = [
     h1: "2026 高可用度与长效稳定机场榜单",
     desc: "以晚高峰抗拥堵、网络抖动稳定性及敏感期生存能力为核心指标的榜单。",
     airportRankings: [
-      { slug: "breezenet", rank: 1, score: "99.8%可用率", reason: "IEPL/IPLC高速专线，千兆原生IP，全节点AI/流媒体全解。" },
-      { slug: "muguang", rank: 2, score: "99.7%可用率", reason: "专线节点网络架构，VLESS轻量低开销协议，大流量下载平稳。" },
-      { slug: "lingmao", rank: 3, score: "99.7%可用率", reason: "全节点IPLC内网专线穿透，网络抖动<2ms，外服游戏首选。" },
-      { slug: "flashleap", rank: 4, score: "99.5%可用率", reason: "纯专线架构，多线BGP入口灾备冗余度好。" },
-      { slug: "yinxingren", rank: 5, score: "99.5%可用率", reason: "企业级IEPL纯专线，晚高峰实测零丢包，专属优惠码 yxr888。" },
-      { slug: "kuajiecloud", rank: 6, score: "99.2%可用率", reason: "全专线架构保障，抵抗特殊时期网络审查能力强。" },
-      { slug: "laddercloud", rank: 7, score: "98.9%可用率", reason: "中转与专线双重链路保障，很少发生长时间断连。" },
-      { slug: "wavenet", rank: 8, score: "98.8%可用率", reason: "自研客户端底层网络调优，全天候连通率高。" }
+      { slug: "yinxingren", rank: 1, score: "99.9%可用率", reason: "企业级 IEPL 纯专线，晚高峰实测零丢包，专属优惠码 yxr888。" },
+      { slug: "breezenet", rank: 2, score: "99.8%可用率", reason: "IEPL/IPLC高速专线，千兆原生IP，全节点AI/流媒体全解，优惠码 weifeng90。" },
+      { slug: "lingmao", rank: 3, score: "99.8%可用率", reason: "全节点IPLC物理专线穿透，网络抖动<2ms，外贸出海与游戏加速标杆。" },
+      { slug: "wavenet", rank: 4, score: "99.6%可用率", reason: "自研客户端底层网络调优，多运营商自适应就近接入，稳定性极高。" },
+      { slug: "muguang", rank: 5, score: "99.5%可用率", reason: "专线节点网络架构，VLESS轻量低开销协议，大流量全天候平稳无卡顿。" },
+      { slug: "flashleap", rank: 6, score: "99.5%可用率", reason: "纯专线架构，亚太热门机房路由针对性调优，专属折扣码 shanyue。" },
+      { slug: "kuajiecloud", rank: 7, score: "99.2%可用率", reason: "全专线架构保障，抵抗特殊敏感时期网络波动能力强。" },
+      { slug: "laddercloud", rank: 8, score: "98.9%可用率", reason: "中转与专线双重链路保障，很少发生长时间断连。" }
     ]
   }
 ];
