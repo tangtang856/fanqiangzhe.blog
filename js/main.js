@@ -44,8 +44,8 @@ function initCompareApp() {
   if (!compareApp || typeof window.AIRPORT_DATABASE === 'undefined') return;
 
   var db = window.AIRPORT_DATABASE;
-  // 默认选中新品牌前3家
-  var selectedSlugs = ['breezenet', 'yinxingren', 'feimaoyun'];
+  // 默认选中排名前3家
+  var selectedSlugs = ['breezenet', 'muguang', 'feimaoyun'];
 
   var selectorSelect = document.getElementById('compare-select');
   var addBtn = document.getElementById('btn-add-compare');

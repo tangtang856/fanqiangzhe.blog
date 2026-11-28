@@ -1,6 +1,6 @@
 /**
  * 机场数据库统一数据源 (Single Source of Truth)
- * 包含用户专属 14 大品牌、实时提取自 jiediantuijian.shop 的官方价格与流量、优惠码及专属推广链接
+ * 严格按照用户指定的 1-14 品牌排名顺序排序
  */
 
 const airports = [
@@ -98,7 +98,7 @@ const airports = [
       "最低月均价需通过年付方式取得",
       "高峰期极个别公网中转节点偶尔拥堵"
     ],
-    suitableFor: ["预算精打细算的学生党", "日常海外社媒浏览者", "长期备用多节点防断联用户"],
+    suitableFor: ["预算精打细算的追剧学生党", "日常海外社媒浏览者", "长期备用多节点防断联用户"],
     sources: ["飞猫云官网套餐文档", "用户实测测速报告"],
     lastVerified: "2026-11-28",
     testStatus: "tested"
@@ -107,7 +107,7 @@ const airports = [
     id: "wuyou",
     name: "无忧",
     slug: "wuyou",
-    description: "老牌无忧链接服务，专注于打造免折腾、傻瓜式导入的高可用网络节点。节点覆盖多国核心枢纽，线路延时平滑，新手友好。",
+    description: "老牌无忧链接服务，专注于打造免折腾、傻瓜式导入的高可用网络节点。节点覆盖多国核心枢纽，线路延时平滑，新手小白首选。",
     officialUrl: "https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J",
     affiliateUrl: "https://wep01.worryfreeaff.com/#/?code=oGi9FQ0J",
     startingPrice: 19,
@@ -230,7 +230,7 @@ const airports = [
       "基础版流量相对偏轻量（60GB）",
       "不支持超多设备同时高并发在线"
     ],
-    suitableFor: ["高校在校生", "仅偶尔查阅学术文献资料者", "常备第二机场防失联的用户"],
+    suitableFor: ["高校在校生与备用防失联", "仅偶尔查阅学术文献资料者", "常备第二机场防失联的用户"],
     sources: ["萤火虫官方发布页", "社区交流评测"],
     lastVerified: "2026-11-28",
     testStatus: "official-data"
@@ -263,7 +263,7 @@ const airports = [
       "暂无极小额单月试用套餐",
       "偏远冷门国家节点较少"
     ],
-    suitableFor: ["重度视频观看者", "日常远程办公人员", "对网络抖动较为敏感的炒股外汇用户"],
+    suitableFor: ["重度视频观看者与远程办公", "日常远程办公人员", "对网络抖动较为敏感的炒股外汇用户"],
     sources: ["跨界云官方公告", "网络状态监测"],
     lastVerified: "2026-11-28",
     testStatus: "official-data"
@@ -362,7 +362,7 @@ const airports = [
       "起步套餐流量在专线中规中矩",
       "暂无极度低廉的年付白菜套餐"
     ],
-    suitableFor: ["日常办公与学术出海人群", "多设备家庭共享", "主流流媒体观众"],
+    suitableFor: ["日常办公与多设备家庭", "日常办公与学术出海人群", "主流流媒体观众"],
     sources: ["梯子云用户门户", "网络监控"],
     lastVerified: "2026-11-28",
     testStatus: "official-data"
@@ -428,7 +428,7 @@ const airports = [
       "冷门区域落地较少",
       "高峰期部分节点有轻微排队"
     ],
-    suitableFor: ["普通白领日常办公", "海外社交平台运营", "偶尔追剧的轻中度用户"],
+    suitableFor: ["普通白领日常办公与社媒", "海外社交平台运营", "偶尔追剧的轻中度用户"],
     sources: ["灵动云官方文档", "公开测评结果"],
     lastVerified: "2026-11-28",
     testStatus: "official-data"
@@ -461,7 +461,7 @@ const airports = [
       "个别冷门节点晚高峰延迟波动稍大",
       "设备连接数建议控制在4台以内"
     ],
-    suitableFor: ["需要切换多国地区的用户", "海外电商与多区域社媒运营", "综合影音娱乐用户"],
+    suitableFor: ["需要切换多国地区与海外电商", "海外电商与多区域社媒运营", "综合影音娱乐用户"],
     sources: ["全球云官网套餐", "实时节点监控板"],
     lastVerified: "2026-11-28",
     testStatus: "official-data"
