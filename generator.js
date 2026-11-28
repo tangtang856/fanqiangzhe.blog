@@ -1394,9 +1394,25 @@ function generateGuidePages() {
   }), 'utf8');
 
   // 30 篇系统教程详情页
-  guides.forEach(g => {
+  guides.forEach((g, idx) => {
     ensureDir(`guides/${g.slug}`);
     const rel = '../../';
+
+    const prevGuide = idx > 0 ? guides[idx - 1] : guides[guides.length - 1];
+    const nextGuide = idx < guides.length - 1 ? guides[idx + 1] : guides[0];
+
+    const prevNextHtml = `
+      <div class="article-nav-wrapper">
+        <a href="${rel}guides/${prevGuide.slug}/index.html" class="article-nav-card prev">
+          <span class="nav-sub">← 上一篇教程</span>
+          <span class="nav-title">${prevGuide.title}</span>
+        </a>
+        <a href="${rel}guides/${nextGuide.slug}/index.html" class="article-nav-card next">
+          <span class="nav-sub">下一篇教程 →</span>
+          <span class="nav-title">${nextGuide.title}</span>
+        </a>
+      </div>
+    `;
 
     const body = `
       <div class="container" style="padding-top:20px;">
@@ -1432,6 +1448,8 @@ function generateGuidePages() {
               <li><a href="${rel}airport/yinxingren/index.html"><strong>隐形人</strong>：企业级 IEPL 纯专线，晚高峰零丢包，优惠码 <code>yxr888</code></a></li>
               <li><a href="${rel}compare/index.html">使用机场横向比较工具对比全站参数</a></li>
             </ul>
+
+            ${prevNextHtml}
           </div>
 
           <aside>
@@ -1516,9 +1534,25 @@ function generateBlogPages() {
   }), 'utf8');
 
   // 100 篇博客详情
-  blogs.forEach(b => {
+  blogs.forEach((b, idx) => {
     ensureDir(`blog/${b.slug}`);
     const rel = '../../';
+
+    const prevBlog = idx > 0 ? blogs[idx - 1] : blogs[blogs.length - 1];
+    const nextBlog = idx < blogs.length - 1 ? blogs[idx + 1] : blogs[0];
+
+    const prevNextHtml = `
+      <div class="article-nav-wrapper">
+        <a href="${rel}blog/${prevBlog.slug}/index.html" class="article-nav-card prev">
+          <span class="nav-sub">← 上一篇专栏文章</span>
+          <span class="nav-title">${prevBlog.title}</span>
+        </a>
+        <a href="${rel}blog/${nextBlog.slug}/index.html" class="article-nav-card next">
+          <span class="nav-sub">下一篇专栏文章 →</span>
+          <span class="nav-title">${nextBlog.title}</span>
+        </a>
+      </div>
+    `;
 
     const body = `
       <div class="container" style="padding-top:20px;">
@@ -1541,11 +1575,13 @@ function generateBlogPages() {
               <strong>推荐下一步操作：</strong>
               <ul>
                 <li><a href="${rel}ranking/overall/index.html">查看 2026 全网综合实力排行榜 (1-14名)</a></li>
-                <li><a href="${rel}compare/index.html">使用机场横向对比工具对比 2-4 家参数细节</a></li>
+                <li><a href="${rel}compare/index.html">使用机场横向比较工具对比 2-4 家参数细节</a></li>
                 <li><a href="${rel}recommend/budget/index.html">查看低预算平价机场精选方案</a></li>
                 <li><a href="${rel}guides/index.html">前往教程中心查阅客户端配置</a></li>
               </ul>
             </div>
+
+            ${prevNextHtml}
           </article>
 
           <aside>
