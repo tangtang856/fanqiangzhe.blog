@@ -15,6 +15,26 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // 1.1 联络我们下拉弹窗交互
+  var contactToggleBtn = document.getElementById('btn-contact-toggle');
+  var contactWrapper = document.getElementById('nav-contact-wrapper');
+  if (contactToggleBtn && contactWrapper) {
+    contactToggleBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      contactWrapper.classList.toggle('active');
+      var isOpen = contactWrapper.classList.contains('active');
+      contactToggleBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // 点击页面其他区域自动收起弹窗
+    document.addEventListener('click', function (e) {
+      if (!contactWrapper.contains(e.target)) {
+        contactWrapper.classList.remove('active');
+        contactToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   // 2. 简易搜索筛选功能 (如果在页面中存在 search-input)
   var searchInput = document.getElementById('airport-filter-input');
   if (searchInput) {
