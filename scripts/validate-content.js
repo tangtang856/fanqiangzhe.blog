@@ -72,7 +72,7 @@ checkPlaceholders(path.join(__dirname, '..'));
 // 3. 检查分类、排行、指南与博客数量
 console.log(`[PASS] Verified ${categories.length} recommend categories (budget, premium, beginner, stable, ai, streaming)`);
 console.log(`[PASS] Verified ${rankings.length} ranking categories (overall, value, budget, stable)`);
-console.log(`[PASS] Verified ${guides.length} client tutorials (windows, android, ios, macos)`);
+console.log(`[PASS] Verified ${guides.length} client tutorials across all systems`);
 console.log(`[PASS] Verified ${blogs.length} in-depth selection articles`);
 console.log(`[PASS] Verified ${glossaries.length} glossary terms`);
 

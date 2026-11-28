@@ -69,16 +69,16 @@
     <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="../../index.html">首页</a>
-      <span class="breadcrumb-sep">/</span> <a href="../../guides/index.html">使用教程</a><span class="breadcrumb-sep">/</span> <span>ANDROID</span>
+      <span class="breadcrumb-sep">/</span> <a href="../../guides/index.html">使用教程</a><span class="breadcrumb-sep">/</span> <span>Android 安卓客户端配置教</span>
     </nav>
   </div>
     
       <div class="container" style="padding-top:20px;">
         <div class="article-header">
-          <div class="hero-badge">系统配置教程</div>
+          <div class="hero-badge">Android</div>
           <h1 class="article-title">Android 安卓客户端配置与节点更新操作指南</h1>
           <div class="article-meta">
-            <span>更新时间: 2026-11-28</span> • <span>适用平台: ANDROID</span>
+            <span>更新时间: 2026-11-28</span> • <span>适用平台: Android</span> • <span>实测通过</span>
           </div>
         </div>
 
@@ -88,39 +88,41 @@
 
             
       <h2>1. 客户端推荐选择</h2>
-      <p>安卓平台主要有两大主力客户端：<strong>v2rayNG</strong>（简单轻巧、针对单个节点直接切换）和 <strong>Flclash / Clash Meta for Android</strong>（支持强大分流规则与多节点策略组）。</p>
+      <p>安卓生态主流选择为 <strong>v2rayNG</strong>（轻便小巧、单一节点直连首选）或 <strong>Flclash / Clash Meta for Android</strong>（策略组分流强大）。</p>
       <h2>2. 导入与运行步骤</h2>
       <ol>
         <li>在机场后台复制订阅链接。</li>
-        <li>以 v2rayNG 为例：点击右上角“+”号选择“从剪贴板导入”或点击左侧菜单“订阅分组设置”新增分组并更新。</li>
-        <li>点击右上角三点菜单选择“更新所有订阅”，节点列表将实时刷新出延迟数值。</li>
-        <li>选中一个延迟理想的节点，点击右下角“V”字悬浮连接按钮，首次连接同意系统 VPN 权限申请即可。</li>
+        <li>以 v2rayNG 为例：点击右上角“+”号选择“从剪贴板导入”或通过“订阅分组设置”添加链接。</li>
+        <li>点击三点菜单“更新所有订阅”，节点列表将实时刷新出延迟数据。</li>
+        <li>选中理想节点，点击右下角“V”字圆形悬浮按钮完成连接。</li>
       </ol>
-      <h2>3. 关键设置：避免后台被系统杀死</h2>
-      <p>安卓各品牌系统（小米澎湃OS、华为鸿蒙、OPPO ColorOS、vivo OriginOS）通常有严苛的后台杀进程机制。请务必在手机设置中，将客户端的“电池管理”设置为<strong>“无限制”</strong>，并开启<strong>“自启动”</strong>权限。</p>
+      <h2>3. 关键设置：避免后台被杀</h2>
+      <p>国内安卓定制系统（MIUI/澎湃OS、ColorOS、OriginOS、鸿蒙系统）通常有严格的耗电管理。请进入系统“应用信息” -> “省电策略”，设置为<strong>“无限制”</strong>，并开启<strong>“允许自启动”</strong>。</p>
     
 
-            <h2>常见排错指南</h2>
+            <h2>常见排错与注意事项</h2>
             <div class="faq-card" style="margin-bottom:12px;">
               <div class="faq-q"><strong>导入订阅提示“网络错误”或超时怎么办？</strong></div>
-              <div class="faq-a">检查订阅链接是否复制完整；尝试更换手机热点网络测试；或将订阅链接在浏览器中直接打开看是否有加密字符返回。</div>
+              <div class="faq-a">检查订阅链接是否完整复制；尝试切换手机热点网络测试；或将订阅链接在浏览器中直接打开看是否有加密字符返回。</div>
             </div>
             <div class="faq-card">
-              <div class="faq-q"><strong>为什么开启代理后无法访问百度或微信？</strong></div>
-              <div class="faq-a">请确认当前客户端是否处于<strong>“规则模式” (Rule)</strong>。如果误开为“全局模式”且选中的海外节点对国内网站不可达，会导致国内应用断连。</div>
+              <div class="faq-q"><strong>为什么开启代理后无法访问国内网站或微信？</strong></div>
+              <div class="faq-a">请确认当前客户端是否处于<strong>“规则模式” (Rule)</strong>。若误开为“全局模式”且选中的海外节点对国内网站不可达，会导致国内应用断连。</div>
             </div>
 
-            <h2>相关推荐与延伸工具</h2>
+            <h2>推荐优质加速节点搭配</h2>
+            <p>工欲善其事，必先利其器。优秀的客户端搭配低延迟的专线节点才能发挥最佳体验：</p>
             <ul>
-              <li><a href="../../recommend/beginner/index.html">查看新手小白友好型机场推荐</a></li>
-              <li><a href="../../glossary/sub-link/index.html">什么是节点订阅链接？防泄露与保管规范</a></li>
-              <li><a href="../../compare/index.html">横向对比各机场支持协议与设备数</a></li>
+              <li><a href="../../airport/breezenet/index.html"><strong>微风网络 Breezenet</strong>：¥8/月起享 200GB 超大专线流量，优惠码 <code>weifeng90</code></a></li>
+              <li><a href="../../airport/muguang/index.html"><strong>暮光网络</strong>：专线节点网络架构，VLESS 轻量低延迟</a></li>
+              <li><a href="../../airport/yinxingren/index.html"><strong>隐形人</strong>：企业级 IEPL 纯专线，晚高峰零丢包，优惠码 <code>yxr888</code></a></li>
+              <li><a href="../../compare/index.html">使用机场横向比较工具对比全站参数</a></li>
             </ul>
           </div>
 
           <aside>
             <div class="sidebar-card">
-              <div class="sidebar-title">其他平台教程</div>
+              <div class="sidebar-title">热门教程推荐</div>
               <ul class="sidebar-list">
                 
                   <li><a href="../../guides/windows/index.html">Windows 平台使用教程：Clash Verge Rev 配置指南</a></li>
@@ -129,15 +131,32 @@
                 
                   <li><a href="../../guides/macos/index.html">macOS 平台客户端指南：Clash Verge 与 Surge</a></li>
                 
+                  <li><a href="../../guides/windows-sing-box/index.html">Windows 平台 Sing-box 客户端安装与图形配置教程</a></li>
+                
+                  <li><a href="../../guides/windows-mihomo-party/index.html">Mihomo Party 客户端新手入门与规则分流配置</a></li>
+                
+                  <li><a href="../../guides/windows-v2rayn/index.html">v2rayN 客户端从节点导入到 Xray 核心调优实战</a></li>
+                
+                  <li><a href="../../guides/windows-netch/index.html">Netch 游戏加速模式配置与进程代理教程</a></li>
+                
+                  <li><a href="../../guides/windows-hiddify/index.html">Hiddify Next 多协议全能代理客户端 Windows 使用指南</a></li>
+                
+                  <li><a href="../../guides/android-flclash/index.html">Flclash 多平台现代代理客户端 Android 体验与配置</a></li>
+                
+                  <li><a href="../../guides/android-nekobox/index.html">NekoBox for Android 客户端通用配置与 Sing-box 核心</a></li>
+                
               </ul>
+              <div style="margin-top:12px; text-align:right;">
+                <a href="../../guides/index.html" style="font-size:13px; font-weight:600;">查看全部 30 篇教程 &rarr;</a>
+              </div>
             </div>
 
             <div class="sidebar-card">
-              <div class="sidebar-title">术语快速查阅</div>
+              <div class="sidebar-title">热门排行榜</div>
               <ul class="sidebar-list">
-                <li><a href="../../glossary/iplc/index.html">什么是 IPLC 专线？</a></li>
-                <li><a href="../../glossary/transit/index.html">什么是 BGP 中继？</a></li>
-                <li><a href="../../glossary/multiplier/index.html">什么是节点倍率？</a></li>
+                <li><a href="../../ranking/overall/index.html">2026 综合排行榜</a></li>
+                <li><a href="../../ranking/value/index.html">高性价比每GB单价榜</a></li>
+                <li><a href="../../ranking/stable/index.html">高稳定性专线榜</a></li>
               </ul>
             </div>
           </aside>

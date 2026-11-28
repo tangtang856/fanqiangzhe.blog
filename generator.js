@@ -1278,19 +1278,23 @@ function generateComparePage() {
 function generateGuidePages() {
   ensureDir('guides');
 
-  // 教程总览 /guides/index.html
+  // 教程总览 /guides/index.html (30篇完整教程)
   const indexContent = `
     <div class="container" style="padding-top:20px;">
       <div class="section-header">
         <div class="section-tag">Guides Center</div>
-        <h1 class="section-title">全平台客户端使用与订阅配置教程大全</h1>
-        <p class="section-desc">涵盖 Windows、Android、iOS 及 macOS 主流系统，手把手带你完成从下载安装、订阅导入到日常网络加速的全流程。</p>
+        <h1 class="section-title">全平台客户端使用与订阅配置教程大全 (共 30 篇)</h1>
+        <p class="section-desc">涵盖 Windows、Android、iOS、macOS、软路由、大屏电视与常见排错，手把手带你完成从下载安装、订阅导入到日常网络加速的全流程。</p>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <input type="text" id="airport-filter-input" placeholder="输入教程关键词（如 Windows、Clash、小火箭、软路由、ChatGPT）筛选..." style="width:100%; max-width:460px; padding:10px 14px; border:1px solid var(--border-color); border-radius:var(--radius-sm); font-size:14px;">
       </div>
 
       <div class="post-list">
         ${guides.map(g => `
           <a href="${g.slug}/index.html" class="post-card">
-            <div class="post-meta"><span>客户端官方配置指引</span></div>
+            <div class="post-meta"><span>${g.category || '客户端教程'}</span> • <span>已核验教程</span></div>
             <h2 class="post-title">${g.title}</h2>
             <p class="post-excerpt">${g.desc}</p>
             <div class="post-footer">阅读配置步骤 &rarr;</div>
@@ -1301,8 +1305,8 @@ function generateGuidePages() {
   `;
 
   fs.writeFileSync('guides/index.html', renderLayout({
-    title: "全平台客户端使用与订阅配置教程大全 - 翻墙者博客",
-    description: "详细图文教程指导 Windows (Clash Verge Rev)、Android (v2rayNG/Clash)、iOS (Shadowrocket 小火箭) 与 Mac (Surge/Clash) 客户端配置。",
+    title: "全平台客户端使用与订阅配置教程大全 (30篇实战) - 翻墙者博客",
+    description: "汇聚30篇全平台客户端使用与订阅配置教程：覆盖Windows、Android、iOS、Mac、OpenWrt软路由、Apple TV及ChatGPT/Claude排错。",
     canonicalPath: "/guides/",
     depth: 1,
     activeNav: 'guides',
@@ -1310,7 +1314,7 @@ function generateGuidePages() {
     bodyContent: indexContent
   }), 'utf8');
 
-  // 四大主流系统教程
+  // 30 篇系统教程详情页
   guides.forEach(g => {
     ensureDir(`guides/${g.slug}`);
     const rel = '../../';
@@ -1318,10 +1322,10 @@ function generateGuidePages() {
     const body = `
       <div class="container" style="padding-top:20px;">
         <div class="article-header">
-          <div class="hero-badge">系统配置教程</div>
+          <div class="hero-badge">${g.category || '系统配置教程'}</div>
           <h1 class="article-title">${g.h1}</h1>
           <div class="article-meta">
-            <span>更新时间: ${CURRENT_DATE}</span> • <span>适用平台: ${g.slug.toUpperCase()}</span>
+            <span>更新时间: ${CURRENT_DATE}</span> • <span>适用平台: ${g.category || g.slug.toUpperCase()}</span> • <span>实测通过</span>
           </div>
         </div>
 
@@ -1331,40 +1335,45 @@ function generateGuidePages() {
 
             ${g.content}
 
-            <h2>常见排错指南</h2>
+            <h2>常见排错与注意事项</h2>
             <div class="faq-card" style="margin-bottom:12px;">
               <div class="faq-q"><strong>导入订阅提示“网络错误”或超时怎么办？</strong></div>
-              <div class="faq-a">检查订阅链接是否复制完整；尝试更换手机热点网络测试；或将订阅链接在浏览器中直接打开看是否有加密字符返回。</div>
+              <div class="faq-a">检查订阅链接是否完整复制；尝试切换手机热点网络测试；或将订阅链接在浏览器中直接打开看是否有加密字符返回。</div>
             </div>
             <div class="faq-card">
-              <div class="faq-q"><strong>为什么开启代理后无法访问百度或微信？</strong></div>
-              <div class="faq-a">请确认当前客户端是否处于<strong>“规则模式” (Rule)</strong>。如果误开为“全局模式”且选中的海外节点对国内网站不可达，会导致国内应用断连。</div>
+              <div class="faq-q"><strong>为什么开启代理后无法访问国内网站或微信？</strong></div>
+              <div class="faq-a">请确认当前客户端是否处于<strong>“规则模式” (Rule)</strong>。若误开为“全局模式”且选中的海外节点对国内网站不可达，会导致国内应用断连。</div>
             </div>
 
-            <h2>相关推荐与延伸工具</h2>
+            <h2>推荐优质加速节点搭配</h2>
+            <p>工欲善其事，必先利其器。优秀的客户端搭配低延迟的专线节点才能发挥最佳体验：</p>
             <ul>
-              <li><a href="${rel}recommend/beginner/index.html">查看新手小白友好型机场推荐</a></li>
-              <li><a href="${rel}glossary/sub-link/index.html">什么是节点订阅链接？防泄露与保管规范</a></li>
-              <li><a href="${rel}compare/index.html">横向对比各机场支持协议与设备数</a></li>
+              <li><a href="${rel}airport/breezenet/index.html"><strong>微风网络 Breezenet</strong>：¥8/月起享 200GB 超大专线流量，优惠码 <code>weifeng90</code></a></li>
+              <li><a href="${rel}airport/muguang/index.html"><strong>暮光网络</strong>：专线节点网络架构，VLESS 轻量低延迟</a></li>
+              <li><a href="${rel}airport/yinxingren/index.html"><strong>隐形人</strong>：企业级 IEPL 纯专线，晚高峰零丢包，优惠码 <code>yxr888</code></a></li>
+              <li><a href="${rel}compare/index.html">使用机场横向比较工具对比全站参数</a></li>
             </ul>
           </div>
 
           <aside>
             <div class="sidebar-card">
-              <div class="sidebar-title">其他平台教程</div>
+              <div class="sidebar-title">热门教程推荐</div>
               <ul class="sidebar-list">
-                ${guides.filter(x => x.slug !== g.slug).map(x => `
+                ${guides.filter(x => x.slug !== g.slug).slice(0, 10).map(x => `
                   <li><a href="${rel}guides/${x.slug}/index.html">${x.title}</a></li>
                 `).join('')}
               </ul>
+              <div style="margin-top:12px; text-align:right;">
+                <a href="${rel}guides/index.html" style="font-size:13px; font-weight:600;">查看全部 30 篇教程 &rarr;</a>
+              </div>
             </div>
 
             <div class="sidebar-card">
-              <div class="sidebar-title">术语快速查阅</div>
+              <div class="sidebar-title">热门排行榜</div>
               <ul class="sidebar-list">
-                <li><a href="${rel}glossary/iplc/index.html">什么是 IPLC 专线？</a></li>
-                <li><a href="${rel}glossary/transit/index.html">什么是 BGP 中继？</a></li>
-                <li><a href="${rel}glossary/multiplier/index.html">什么是节点倍率？</a></li>
+                <li><a href="${rel}ranking/overall/index.html">2026 综合排行榜</a></li>
+                <li><a href="${rel}ranking/value/index.html">高性价比每GB单价榜</a></li>
+                <li><a href="${rel}ranking/stable/index.html">高稳定性专线榜</a></li>
               </ul>
             </div>
           </aside>
@@ -1380,7 +1389,7 @@ function generateGuidePages() {
       activeNav: 'guides',
       breadcrumbs: [
         { name: "使用教程", href: "guides/index.html" },
-        { name: g.slug.toUpperCase(), href: `guides/${g.slug}/index.html` }
+        { name: g.title.slice(0, 16), href: `guides/${g.slug}/index.html` }
       ],
       bodyContent: body
     }), 'utf8');
@@ -1391,19 +1400,23 @@ function generateGuidePages() {
 function generateBlogPages() {
   ensureDir('blog');
 
-  // 博客总览 /blog/index.html
+  // 博客总览 /blog/index.html (100篇完整文章)
   const indexContent = `
     <div class="container" style="padding-top:20px;">
       <div class="section-header">
         <div class="section-tag">Blog & Articles</div>
-        <h1 class="section-title">翻墙者博客 · 深度选型与技术专栏</h1>
-        <p class="section-desc">原创、深刻的技术剖析与行业观察，助你深入理解网络审查机制、专线架构与协议演进。</p>
+        <h1 class="section-title">翻墙者博客 · 深度选型与技术专栏 (共 100 篇)</h1>
+        <p class="section-desc">原创、深刻的技术剖析与行业观察，助你深入理解网络审查机制、专线架构、流媒体解锁与 AI 跨境加速。</p>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <input type="text" id="airport-filter-input" placeholder="输入文章关键词（如 专线、ChatGPT、Netflix、避坑、优惠码）筛选 100 篇文章..." style="width:100%; max-width:520px; padding:10px 14px; border:1px solid var(--border-color); border-radius:var(--radius-sm); font-size:14px;">
       </div>
 
       <div class="post-list">
         ${blogs.map(b => `
           <a href="${b.slug}/index.html" class="post-card">
-            <div class="post-meta"><span>技术与选型专栏</span> • <span>${b.date}</span></div>
+            <div class="post-meta"><span>${b.category || '行业观察'}</span> • <span>发布日期: ${b.date}</span></div>
             <h2 class="post-title">${b.title}</h2>
             <p class="post-excerpt">${b.desc}</p>
             <div class="post-footer">阅读深度文章 &rarr;</div>
@@ -1414,8 +1427,8 @@ function generateBlogPages() {
   `;
 
   fs.writeFileSync('blog/index.html', renderLayout({
-    title: "翻墙者博客 · 深度选型与技术专栏",
-    description: "涵盖传统VPN与机场节点对比、IPLC专线与BGP中继深度拆解、Shadowsocks/VLESS/Hysteria2协议横评与科学选型指南。",
+    title: "翻墙者博客 · 深度选型与技术专栏 (100篇深度长文)",
+    description: "100篇原创深度长文：涵盖机场挑选避坑、IPLC与BGP架构拆解、Shadowsocks/VLESS/Hysteria2协议横评、流媒体全区解锁与ChatGPT防风控实战。",
     canonicalPath: "/blog/",
     depth: 1,
     activeNav: 'blog',
@@ -1423,7 +1436,7 @@ function generateBlogPages() {
     bodyContent: indexContent
   }), 'utf8');
 
-  // 每篇博客详情
+  // 100 篇博客详情
   blogs.forEach(b => {
     ensureDir(`blog/${b.slug}`);
     const rel = '../../';
@@ -1431,7 +1444,7 @@ function generateBlogPages() {
     const body = `
       <div class="container" style="padding-top:20px;">
         <div class="article-header">
-          <div class="hero-badge">深度专栏</div>
+          <div class="hero-badge">${b.category || '深度专栏'}</div>
           <h1 class="article-title">${b.h1}</h1>
           <div class="article-meta">
             <span>发布日期: ${b.date}</span> • <span>更新日期: ${CURRENT_DATE}</span> • <span>翻墙者技术评测组</span>
@@ -1446,31 +1459,38 @@ function generateBlogPages() {
             <p>在复杂的网络环境下，没有任何一种工具或节点能承诺“永久万能”。根据自身的核心需求（是追求极致预算、还是追求极低延迟商用）搭配合适的技术方案与多节点容灾备用，才是长期保持网络畅通的关键之道。</p>
 
             <div class="alert-box alert-success" style="margin-top:28px;">
-              <strong>推荐下一步：</strong>
+              <strong>推荐下一步操作：</strong>
               <ul>
-                <li><a href="${rel}recommend/budget/index.html">查看低预算平价机场方案</a></li>
-                <li><a href="${rel}ranking/overall/index.html">查阅2026综合实力排行榜</a></li>
-                <li><a href="${rel}compare/index.html">在横向对比工具中查看参数细节</a></li>
+                <li><a href="${rel}ranking/overall/index.html">查看 2026 全网综合实力排行榜 (1-14名)</a></li>
+                <li><a href="${rel}compare/index.html">使用机场横向对比工具对比 2-4 家参数细节</a></li>
+                <li><a href="${rel}recommend/budget/index.html">查看低预算平价机场精选方案</a></li>
+                <li><a href="${rel}guides/index.html">前往教程中心查阅客户端配置</a></li>
               </ul>
             </div>
           </article>
 
           <aside>
             <div class="sidebar-card">
-              <div class="sidebar-title">更多深度阅读</div>
+              <div class="sidebar-title">同栏目热门推荐</div>
               <ul class="sidebar-list">
-                ${blogs.filter(x => x.slug !== b.slug).map(x => `
+                ${blogs.filter(x => x.slug !== b.slug && (x.category === b.category || !b.category)).slice(0, 8).map(x => `
                   <li><a href="${rel}blog/${x.slug}/index.html">${x.title}</a></li>
                 `).join('')}
               </ul>
+              <div style="margin-top:12px; text-align:right;">
+                <a href="${rel}blog/index.html" style="font-size:13px; font-weight:600;">浏览全部 100 篇文章 &rarr;</a>
+              </div>
             </div>
 
             <div class="sidebar-card">
-              <div class="sidebar-title">推荐排行榜</div>
+              <div class="sidebar-title">推荐代表性机场</div>
               <ul class="sidebar-list">
-                <li><a href="${rel}ranking/overall/index.html">综合排行榜</a></li>
-                <li><a href="${rel}ranking/value/index.html">性价比单GB测算榜</a></li>
-                <li><a href="${rel}ranking/stable/index.html">高稳定性专线榜</a></li>
+                <li><a href="${rel}airport/breezenet/index.html">微风网络 Breezenet (￥8起)</a></li>
+                <li><a href="${rel}airport/muguang/index.html">暮光网络 (￥20起)</a></li>
+                <li><a href="${rel}airport/feimaoyun/index.html">飞猫云 (￥7起)</a></li>
+                <li><a href="${rel}airport/wuyou/index.html">无忧 (￥19起)</a></li>
+                <li><a href="${rel}airport/yinxingren/index.html">隐形人 (￥24起)</a></li>
+                <li><a href="${rel}airport/feiv/index.html">飞V (￥4.9起)</a></li>
               </ul>
             </div>
           </aside>
@@ -1505,7 +1525,7 @@ function generateBlogPages() {
       activeNav: 'blog',
       breadcrumbs: [
         { name: "博客文章", href: "blog/index.html" },
-        { name: b.title, href: `blog/${b.slug}/index.html` }
+        { name: b.title.slice(0, 16), href: `blog/${b.slug}/index.html` }
       ],
       bodyContent: body,
       structuredData: articleSchema

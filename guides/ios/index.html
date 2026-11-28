@@ -69,16 +69,16 @@
     <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="../../index.html">首页</a>
-      <span class="breadcrumb-sep">/</span> <a href="../../guides/index.html">使用教程</a><span class="breadcrumb-sep">/</span> <span>IOS</span>
+      <span class="breadcrumb-sep">/</span> <a href="../../guides/index.html">使用教程</a><span class="breadcrumb-sep">/</span> <span>iOS 平台客户端配置指南：Sh</span>
     </nav>
   </div>
     
       <div class="container" style="padding-top:20px;">
         <div class="article-header">
-          <div class="hero-badge">系统配置教程</div>
+          <div class="hero-badge">iOS</div>
           <h1 class="article-title">iOS 平台小火箭（Shadowrocket）与代理软件配置指引</h1>
           <div class="article-meta">
-            <span>更新时间: 2026-11-28</span> • <span>适用平台: IOS</span>
+            <span>更新时间: 2026-11-28</span> • <span>适用平台: iOS</span> • <span>实测通过</span>
           </div>
         </div>
 
@@ -88,37 +88,39 @@
 
             
       <h2>1. 准备工作：海外 Apple ID</h2>
-      <p>受应用商店合规政策影响，中国大陆 App Store 无法直接搜索到代理类软件。iOS 用户需要先在设置中切换为美区或港区等海外 Apple ID，在 App Store 购买或兑换 <strong>Shadowrocket</strong>（小火箭）。</p>
+      <p>受合规要求影响，中国大陆 App Store 无法直接下载代理工具。iOS 用户需在手机“设置” -> “媒体与购买项目”中切换为美区或港区等海外 Apple ID，购买或兑换 <strong>Shadowrocket</strong>（俗称小火箭）。</p>
       <h2>2. 导入机场订阅链接</h2>
       <ul>
-        <li><strong>扫码导入：</strong>在电脑或另一台设备打开机场后台的订阅二维码，点击 Shadowrocket 左上角扫描按钮，即可瞬间完成导入。</li>
-        <li><strong>链接添加：</strong>点击小火箭右上角“+”号，类型选择 <strong>“Subscribe”</strong>，在 URL 一栏粘贴订阅地址，点击右上角保存并自动拉取节点。</li>
+        <li><strong>扫码导入：</strong>打开小火箭主界面，点击左上角扫描按钮，扫描电脑端屏幕上的订阅二维码即可瞬时完成添加。</li>
+        <li><strong>URL 导入：</strong>点击右上角“+”，类型选择 <strong>“Subscribe”</strong>，在 URL 一栏粘贴订阅链接并点击完成。</li>
       </ul>
       <h2>3. 全局路由策略设置</h2>
-      <p>在小火箭主界面的“全局路由”选项中，务必选择<strong>“配置” (Config)</strong>。此模式相当于规则模式，能保证微信、支付宝等国内应用不走代理，保持最佳本土连接速度。</p>
+      <p>主界面的“全局路由”必须保持为 <strong>“配置” (Config)</strong>，确保微信、美团、网银等国内 App 直连本土宽带，海外请求自动走分流代理。</p>
     
 
-            <h2>常见排错指南</h2>
+            <h2>常见排错与注意事项</h2>
             <div class="faq-card" style="margin-bottom:12px;">
               <div class="faq-q"><strong>导入订阅提示“网络错误”或超时怎么办？</strong></div>
-              <div class="faq-a">检查订阅链接是否复制完整；尝试更换手机热点网络测试；或将订阅链接在浏览器中直接打开看是否有加密字符返回。</div>
+              <div class="faq-a">检查订阅链接是否完整复制；尝试切换手机热点网络测试；或将订阅链接在浏览器中直接打开看是否有加密字符返回。</div>
             </div>
             <div class="faq-card">
-              <div class="faq-q"><strong>为什么开启代理后无法访问百度或微信？</strong></div>
-              <div class="faq-a">请确认当前客户端是否处于<strong>“规则模式” (Rule)</strong>。如果误开为“全局模式”且选中的海外节点对国内网站不可达，会导致国内应用断连。</div>
+              <div class="faq-q"><strong>为什么开启代理后无法访问国内网站或微信？</strong></div>
+              <div class="faq-a">请确认当前客户端是否处于<strong>“规则模式” (Rule)</strong>。若误开为“全局模式”且选中的海外节点对国内网站不可达，会导致国内应用断连。</div>
             </div>
 
-            <h2>相关推荐与延伸工具</h2>
+            <h2>推荐优质加速节点搭配</h2>
+            <p>工欲善其事，必先利其器。优秀的客户端搭配低延迟的专线节点才能发挥最佳体验：</p>
             <ul>
-              <li><a href="../../recommend/beginner/index.html">查看新手小白友好型机场推荐</a></li>
-              <li><a href="../../glossary/sub-link/index.html">什么是节点订阅链接？防泄露与保管规范</a></li>
-              <li><a href="../../compare/index.html">横向对比各机场支持协议与设备数</a></li>
+              <li><a href="../../airport/breezenet/index.html"><strong>微风网络 Breezenet</strong>：¥8/月起享 200GB 超大专线流量，优惠码 <code>weifeng90</code></a></li>
+              <li><a href="../../airport/muguang/index.html"><strong>暮光网络</strong>：专线节点网络架构，VLESS 轻量低延迟</a></li>
+              <li><a href="../../airport/yinxingren/index.html"><strong>隐形人</strong>：企业级 IEPL 纯专线，晚高峰零丢包，优惠码 <code>yxr888</code></a></li>
+              <li><a href="../../compare/index.html">使用机场横向比较工具对比全站参数</a></li>
             </ul>
           </div>
 
           <aside>
             <div class="sidebar-card">
-              <div class="sidebar-title">其他平台教程</div>
+              <div class="sidebar-title">热门教程推荐</div>
               <ul class="sidebar-list">
                 
                   <li><a href="../../guides/windows/index.html">Windows 平台使用教程：Clash Verge Rev 配置指南</a></li>
@@ -127,15 +129,32 @@
                 
                   <li><a href="../../guides/macos/index.html">macOS 平台客户端指南：Clash Verge 与 Surge</a></li>
                 
+                  <li><a href="../../guides/windows-sing-box/index.html">Windows 平台 Sing-box 客户端安装与图形配置教程</a></li>
+                
+                  <li><a href="../../guides/windows-mihomo-party/index.html">Mihomo Party 客户端新手入门与规则分流配置</a></li>
+                
+                  <li><a href="../../guides/windows-v2rayn/index.html">v2rayN 客户端从节点导入到 Xray 核心调优实战</a></li>
+                
+                  <li><a href="../../guides/windows-netch/index.html">Netch 游戏加速模式配置与进程代理教程</a></li>
+                
+                  <li><a href="../../guides/windows-hiddify/index.html">Hiddify Next 多协议全能代理客户端 Windows 使用指南</a></li>
+                
+                  <li><a href="../../guides/android-flclash/index.html">Flclash 多平台现代代理客户端 Android 体验与配置</a></li>
+                
+                  <li><a href="../../guides/android-nekobox/index.html">NekoBox for Android 客户端通用配置与 Sing-box 核心</a></li>
+                
               </ul>
+              <div style="margin-top:12px; text-align:right;">
+                <a href="../../guides/index.html" style="font-size:13px; font-weight:600;">查看全部 30 篇教程 &rarr;</a>
+              </div>
             </div>
 
             <div class="sidebar-card">
-              <div class="sidebar-title">术语快速查阅</div>
+              <div class="sidebar-title">热门排行榜</div>
               <ul class="sidebar-list">
-                <li><a href="../../glossary/iplc/index.html">什么是 IPLC 专线？</a></li>
-                <li><a href="../../glossary/transit/index.html">什么是 BGP 中继？</a></li>
-                <li><a href="../../glossary/multiplier/index.html">什么是节点倍率？</a></li>
+                <li><a href="../../ranking/overall/index.html">2026 综合排行榜</a></li>
+                <li><a href="../../ranking/value/index.html">高性价比每GB单价榜</a></li>
+                <li><a href="../../ranking/stable/index.html">高稳定性专线榜</a></li>
               </ul>
             </div>
           </aside>

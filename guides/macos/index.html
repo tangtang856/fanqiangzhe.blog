@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>macOS 平台客户端指南：Clash Verge 与 Surge - 翻墙者博客</title>
-  <meta name="description" content="苹果 Mac 电脑（Intel 与 Apple Silicon M1/M2/M3）下的客户端选型，增强模式与系统代理开启教程。 解决从客户端下载、订阅导入到分流规则选择的完整指南。">
+  <meta name="description" content="苹果 Mac 电脑（Intel 与 Apple Silicon M 系列）下的客户端选型，增强模式与系统代理开启教程。 解决从客户端下载、订阅导入到分流规则选择的完整指南。">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://fanqiangzhe.blog/guides/macos/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="website">
   <meta property="og:title" content="macOS 平台客户端指南：Clash Verge 与 Surge - 翻墙者博客">
-  <meta property="og:description" content="苹果 Mac 电脑（Intel 与 Apple Silicon M1/M2/M3）下的客户端选型，增强模式与系统代理开启教程。 解决从客户端下载、订阅导入到分流规则选择的完整指南。">
+  <meta property="og:description" content="苹果 Mac 电脑（Intel 与 Apple Silicon M 系列）下的客户端选型，增强模式与系统代理开启教程。 解决从客户端下载、订阅导入到分流规则选择的完整指南。">
   <meta property="og:url" content="https://fanqiangzhe.blog/guides/macos/">
   <meta property="og:site_name" content="翻墙者博客">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="macOS 平台客户端指南：Clash Verge 与 Surge - 翻墙者博客">
-  <meta name="twitter:description" content="苹果 Mac 电脑（Intel 与 Apple Silicon M1/M2/M3）下的客户端选型，增强模式与系统代理开启教程。 解决从客户端下载、订阅导入到分流规则选择的完整指南。">
+  <meta name="twitter:description" content="苹果 Mac 电脑（Intel 与 Apple Silicon M 系列）下的客户端选型，增强模式与系统代理开启教程。 解决从客户端下载、订阅导入到分流规则选择的完整指南。">
   <link rel="stylesheet" href="../../css/style.css">
   
     <script type="application/ld+json">
@@ -69,53 +69,53 @@
     <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="../../index.html">首页</a>
-      <span class="breadcrumb-sep">/</span> <a href="../../guides/index.html">使用教程</a><span class="breadcrumb-sep">/</span> <span>MACOS</span>
+      <span class="breadcrumb-sep">/</span> <a href="../../guides/index.html">使用教程</a><span class="breadcrumb-sep">/</span> <span>macOS 平台客户端指南：Cl</span>
     </nav>
   </div>
     
       <div class="container" style="padding-top:20px;">
         <div class="article-header">
-          <div class="hero-badge">系统配置教程</div>
+          <div class="hero-badge">macOS</div>
           <h1 class="article-title">macOS 平台网络代理与客户端配置完整手册</h1>
           <div class="article-meta">
-            <span>更新时间: 2026-11-28</span> • <span>适用平台: MACOS</span>
+            <span>更新时间: 2026-11-28</span> • <span>适用平台: macOS</span> • <span>实测通过</span>
           </div>
         </div>
 
         <div class="layout-split">
           <div class="article-content">
-            <p class="hero-desc" style="font-size:16px;">苹果 Mac 电脑（Intel 与 Apple Silicon M1/M2/M3）下的客户端选型，增强模式与系统代理开启教程。</p>
+            <p class="hero-desc" style="font-size:16px;">苹果 Mac 电脑（Intel 与 Apple Silicon M 系列）下的客户端选型，增强模式与系统代理开启教程。</p>
 
             
-      <h2>1. 客户端选型推荐</h2>
-      <p>在 Mac 上，<strong>Clash Verge Rev (Mac 版)</strong> 是免费开源的首选方案；如果需要极致性能与网络抓包调试的高级工程师，可以选择商业付费利器 <strong>Surge for Mac</strong>。</p>
-      <h2>2. 安装与权限授予</h2>
-      <p>首次打开 Clash Verge 时，系统可能会提示“未知开发者应用”。请前往“系统设置” -> “隐私与安全性”中点击“仍要打开”。</p>
-      <h2>3. 增强模式 (Tun Mode) 说明</h2>
-      <p>如果你经常在终端（Terminal）中运行 <code>git clone</code>、<code>npm install</code>、<code>docker pull</code>，普通系统代理往往无法捕获命令行流量。可以在 Clash Verge 中开启 <strong>“服务模式” (Service Mode)</strong> 或 <strong>“Tun 模式”</strong>，接管 Mac 全局虚拟网卡流量。</p>
+      <h2>1. 客户端选型建议</h2>
+      <p>macOS 上最推荐免费开源的 <strong>Clash Verge Rev (Mac 版)</strong>；追求极致网络监控与抓包开发的用户可购买商业利器 <strong>Surge for Mac</strong>。</p>
+      <h2>2. 系统代理与权限配置</h2>
+      <p>打开 Clash Verge Rev，在左侧订阅页面导入机场链接后，在设置中开启“系统代理”。若需要接管终端 Terminal（如 git、brew、npm），可开启 <strong>“Tun 模式”</strong> 或 <strong>“系统服务模式”</strong>。</p>
     
 
-            <h2>常见排错指南</h2>
+            <h2>常见排错与注意事项</h2>
             <div class="faq-card" style="margin-bottom:12px;">
               <div class="faq-q"><strong>导入订阅提示“网络错误”或超时怎么办？</strong></div>
-              <div class="faq-a">检查订阅链接是否复制完整；尝试更换手机热点网络测试；或将订阅链接在浏览器中直接打开看是否有加密字符返回。</div>
+              <div class="faq-a">检查订阅链接是否完整复制；尝试切换手机热点网络测试；或将订阅链接在浏览器中直接打开看是否有加密字符返回。</div>
             </div>
             <div class="faq-card">
-              <div class="faq-q"><strong>为什么开启代理后无法访问百度或微信？</strong></div>
-              <div class="faq-a">请确认当前客户端是否处于<strong>“规则模式” (Rule)</strong>。如果误开为“全局模式”且选中的海外节点对国内网站不可达，会导致国内应用断连。</div>
+              <div class="faq-q"><strong>为什么开启代理后无法访问国内网站或微信？</strong></div>
+              <div class="faq-a">请确认当前客户端是否处于<strong>“规则模式” (Rule)</strong>。若误开为“全局模式”且选中的海外节点对国内网站不可达，会导致国内应用断连。</div>
             </div>
 
-            <h2>相关推荐与延伸工具</h2>
+            <h2>推荐优质加速节点搭配</h2>
+            <p>工欲善其事，必先利其器。优秀的客户端搭配低延迟的专线节点才能发挥最佳体验：</p>
             <ul>
-              <li><a href="../../recommend/beginner/index.html">查看新手小白友好型机场推荐</a></li>
-              <li><a href="../../glossary/sub-link/index.html">什么是节点订阅链接？防泄露与保管规范</a></li>
-              <li><a href="../../compare/index.html">横向对比各机场支持协议与设备数</a></li>
+              <li><a href="../../airport/breezenet/index.html"><strong>微风网络 Breezenet</strong>：¥8/月起享 200GB 超大专线流量，优惠码 <code>weifeng90</code></a></li>
+              <li><a href="../../airport/muguang/index.html"><strong>暮光网络</strong>：专线节点网络架构，VLESS 轻量低延迟</a></li>
+              <li><a href="../../airport/yinxingren/index.html"><strong>隐形人</strong>：企业级 IEPL 纯专线，晚高峰零丢包，优惠码 <code>yxr888</code></a></li>
+              <li><a href="../../compare/index.html">使用机场横向比较工具对比全站参数</a></li>
             </ul>
           </div>
 
           <aside>
             <div class="sidebar-card">
-              <div class="sidebar-title">其他平台教程</div>
+              <div class="sidebar-title">热门教程推荐</div>
               <ul class="sidebar-list">
                 
                   <li><a href="../../guides/windows/index.html">Windows 平台使用教程：Clash Verge Rev 配置指南</a></li>
@@ -124,15 +124,32 @@
                 
                   <li><a href="../../guides/ios/index.html">iOS 平台客户端配置指南：Shadowrocket 小火箭使用教程</a></li>
                 
+                  <li><a href="../../guides/windows-sing-box/index.html">Windows 平台 Sing-box 客户端安装与图形配置教程</a></li>
+                
+                  <li><a href="../../guides/windows-mihomo-party/index.html">Mihomo Party 客户端新手入门与规则分流配置</a></li>
+                
+                  <li><a href="../../guides/windows-v2rayn/index.html">v2rayN 客户端从节点导入到 Xray 核心调优实战</a></li>
+                
+                  <li><a href="../../guides/windows-netch/index.html">Netch 游戏加速模式配置与进程代理教程</a></li>
+                
+                  <li><a href="../../guides/windows-hiddify/index.html">Hiddify Next 多协议全能代理客户端 Windows 使用指南</a></li>
+                
+                  <li><a href="../../guides/android-flclash/index.html">Flclash 多平台现代代理客户端 Android 体验与配置</a></li>
+                
+                  <li><a href="../../guides/android-nekobox/index.html">NekoBox for Android 客户端通用配置与 Sing-box 核心</a></li>
+                
               </ul>
+              <div style="margin-top:12px; text-align:right;">
+                <a href="../../guides/index.html" style="font-size:13px; font-weight:600;">查看全部 30 篇教程 &rarr;</a>
+              </div>
             </div>
 
             <div class="sidebar-card">
-              <div class="sidebar-title">术语快速查阅</div>
+              <div class="sidebar-title">热门排行榜</div>
               <ul class="sidebar-list">
-                <li><a href="../../glossary/iplc/index.html">什么是 IPLC 专线？</a></li>
-                <li><a href="../../glossary/transit/index.html">什么是 BGP 中继？</a></li>
-                <li><a href="../../glossary/multiplier/index.html">什么是节点倍率？</a></li>
+                <li><a href="../../ranking/overall/index.html">2026 综合排行榜</a></li>
+                <li><a href="../../ranking/value/index.html">高性价比每GB单价榜</a></li>
+                <li><a href="../../ranking/stable/index.html">高稳定性专线榜</a></li>
               </ul>
             </div>
           </aside>
