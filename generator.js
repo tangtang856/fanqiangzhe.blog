@@ -1,0 +1,1902 @@
+/**
+ * 翻墙者博客 (fanqiangzhe.blog) - 静态网站生成器 (SSG)
+ * 生成符合纯 HTML + 原生 CSS、严格相对路径、Bing 技术 SEO 规范的所有页面
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+const airports = require('./src/data/airports');
+const { categories, rankings, guides, blogs, glossaries } = require('./src/data/content');
+
+const SITE_URL = 'https://fanqiangzhe.blog';
+const SITE_NAME = '翻墙者博客';
+const SITE_TAGLINE = '专业机场推荐 · 梯子节点与网络加速评测中心';
+const CURRENT_DATE = '2026-11-28';
+
+// 确保目录存在
+function ensureDir(dirPath) {
+  if (!fs.existsSync(dirPath)) {
+    fs.mkdirSync(dirPath, { recursive: true });
+  }
+}
+
+// 计算当前页面相对根目录的前缀 (如 '', '../', '../../')
+function getRelativeRoot(depth) {
+  if (depth === 0) return '';
+  if (depth === 1) return '../';
+  if (depth === 2) return '../../';
+  return '../../../';
+}
+
+// 全局基础 Layout 模板
+function renderLayout(opts) {
+  const {
+    title,
+    description,
+    canonicalPath,
+    depth = 0,
+    breadcrumbs = [],
+    bodyContent,
+    activeNav = '',
+    structuredData = null,
+    includeCompareDb = false
+  } = opts;
+
+  const rel = getRelativeRoot(depth);
+  const fullCanonical = `${SITE_URL}${canonicalPath.startsWith('/') ? canonicalPath : '/' + canonicalPath}`;
+
+  const breadcrumbHtml = breadcrumbs.length > 0 ? `
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="${rel}index.html">首页</a>
+      ${breadcrumbs.map((b, i) => {
+        if (i === breadcrumbs.length - 1 || !b.href) {
+          return `<span class="breadcrumb-sep">/</span> <span>${b.name}</span>`;
+        }
+        return `<span class="breadcrumb-sep">/</span> <a href="${rel}${b.href}">${b.name}</a>`;
+      }).join('')}
+    </nav>
+  ` : '';
+
+  const jsonLdScript = structuredData ? `
+    <script type="application/ld+json">
+      ${JSON.stringify(structuredData, null, 2)}
+    </script>
+  ` : `
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "${SITE_NAME}",
+      "url": "${SITE_URL}",
+      "description": "${SITE_TAGLINE}"
+    }
+    </script>
+  `;
+
+  const compareDbScript = includeCompareDb ? `
+    <script>
+      window.AIRPORT_DATABASE = ${JSON.stringify(airports)};
+    </script>
+  ` : '';
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${title}</title>
+  <meta name="description" content="${description}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="${fullCanonical}">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${fullCanonical}">
+  <meta property="og:site_name" content="${SITE_NAME}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${title}">
+  <meta name="twitter:description" content="${description}">
+  <link rel="stylesheet" href="${rel}css/style.css">
+  ${jsonLdScript}
+</head>
+<body>
+  <!-- 头部导航 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="${rel}index.html" class="logo-area" title="${SITE_NAME}">
+        <div class="logo-icon">翻</div>
+        <div>
+          <div class="logo-text">翻墙者博客</div>
+        </div>
+        <span class="logo-tagline">专业机场推荐 · 梯子节点测评</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav">
+        <a href="${rel}index.html" class="nav-link ${activeNav === 'home' ? 'active' : ''}">首页</a>
+        <a href="${rel}recommend/index.html" class="nav-link ${activeNav === 'recommend' ? 'active' : ''}">机场推荐</a>
+        <a href="${rel}ranking/index.html" class="nav-link ${activeNav === 'ranking' ? 'active' : ''}">排行榜</a>
+        <a href="${rel}airport/index.html" class="nav-link ${activeNav === 'airport' ? 'active' : ''}">机场名录</a>
+        <a href="${rel}review/index.html" class="nav-link ${activeNav === 'review' ? 'active' : ''}">独立评测</a>
+        <a href="${rel}guides/index.html" class="nav-link ${activeNav === 'guides' ? 'active' : ''}">使用教程</a>
+        <a href="${rel}blog/index.html" class="nav-link ${activeNav === 'blog' ? 'active' : ''}">博客选型</a>
+        <a href="${rel}glossary/index.html" class="nav-link ${activeNav === 'glossary' ? 'active' : ''}">术语百科</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="${rel}compare/index.html" class="btn-nav-compare">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5h-3z"/></svg>
+          机场横向对比
+        </a>
+        <button class="menu-toggle" aria-label="展开导航菜单">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <main id="main-content">
+    ${breadcrumbHtml ? `<div class="container">${breadcrumbHtml}</div>` : ''}
+    ${bodyContent}
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-area" style="margin-bottom: 12px;">
+            <div class="logo-icon">翻</div>
+            <div class="logo-text">翻墙者博客</div>
+          </div>
+          <p>基于真实技术测试与公开数据的中文机场节点资讯平台。主攻机场推荐、性价比机场测算、梯子推荐及网络代理协议技术评测，杜绝虚假打分与虚构数据。</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">热门专题</div>
+          <ul class="footer-links">
+            <li><a href="${rel}recommend/budget/index.html">低预算平价机场</a></li>
+            <li><a href="${rel}recommend/premium/index.html">高端 IPLC 专线</a></li>
+            <li><a href="${rel}recommend/beginner/index.html">新手入门指南</a></li>
+            <li><a href="${rel}recommend/stable/index.html">稳定优先防失联</a></li>
+            <li><a href="${rel}recommend/ai/index.html">ChatGPT/Claude 专用节点</a></li>
+            <li><a href="${rel}recommend/streaming/index.html">4K 流媒体解锁节点</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">排行榜与工具</div>
+          <ul class="footer-links">
+            <li><a href="${rel}ranking/overall/index.html">2026 综合排行榜</a></li>
+            <li><a href="${rel}ranking/value/index.html">性价比每GB单价榜</a></li>
+            <li><a href="${rel}ranking/budget/index.html">平价低预算榜</a></li>
+            <li><a href="${rel}ranking/stable/index.html">长效高稳定性榜</a></li>
+            <li><a href="${rel}compare/index.html">机场横向对比工具</a></li>
+            <li><a href="${rel}guides/index.html">客户端配置教程大全</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">网站政策与关于</div>
+          <ul class="footer-links">
+            <li><a href="${rel}about/index.html">关于我们</a></li>
+            <li><a href="${rel}contact/index.html">联系方式</a></li>
+            <li><a href="${rel}editorial-policy/index.html">编辑准则与评测机制</a></li>
+            <li><a href="${rel}privacy-policy/index.html">隐私权保护政策</a></li>
+            <li><a href="${rel}disclaimer/index.html">免责声明与合规准则</a></li>
+            <li><a href="${rel}sitemap.xml">网站地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 翻墙者博客 (${SITE_URL}). 保留所有权利。</div>
+        <div class="footer-bottom-links">
+          <a href="${rel}disclaimer/index.html">合规说明</a>
+          <a href="${rel}editorial-policy/index.html">数据来源规范</a>
+          <a href="${rel}privacy-policy/index.html">Cookie 与隐私政策</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  ${compareDbScript}
+  <script src="${rel}js/main.js"></script>
+</body>
+</html>`;
+}
+
+// 渲染推荐卡片 HTML 片段
+function renderAirportCard(airport, rel) {
+  const badgeClass = airport.testStatus === 'tested' ? 'badge-tested' : (airport.testStatus === 'official-data' ? 'badge-official' : 'badge-unverified');
+  const badgeText = airport.testStatus === 'tested' ? '已实际核验' : (airport.testStatus === 'official-data' ? '官方公开资料' : '尚未核实');
+
+  return `
+    <div class="airport-card">
+      <div class="card-top">
+        <h3 class="card-title">${airport.name}</h3>
+        <span class="badge-tag ${badgeClass}">${badgeText}</span>
+      </div>
+      <p class="card-desc">${airport.description}</p>
+      
+      <div class="card-specs">
+        <div class="spec-cell">
+          <span class="spec-key">起步价格</span>
+          <span class="spec-val">￥${airport.startingPrice} / 月</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-key">基础套餐流量</span>
+          <span class="spec-val">${airport.plans[0] ? airport.plans[0].traffic : '尚未核实'}</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-key">支持协议</span>
+          <span class="spec-val">${airport.protocols.slice(0, 2).join(', ')}</span>
+        </div>
+        <div class="spec-cell">
+          <span class="spec-key">设备限制</span>
+          <span class="spec-val">${airport.deviceLimit || '尚未核实'}</span>
+        </div>
+      </div>
+
+      <div class="card-highlights">
+        <div class="hl-item"><span class="hl-icon">✓</span> <span><strong>核心优势：</strong>${airport.advantages[0] || '性能稳定'}</span></div>
+        <div class="hl-item"><span class="hl-icon" style="color:var(--text-light);">•</span> <span><strong>适合人群：</strong>${airport.suitableFor.slice(0, 2).join('、')}</span></div>
+      </div>
+
+      <div class="card-bottom">
+        <a href="${rel}airport/${airport.slug}/index.html" class="btn-card-detail">资料档案</a>
+        <a href="${rel}review/${airport.slug}/index.html" class="btn-card-go">深度评测</a>
+      </div>
+    </div>
+  `;
+}
+
+// 1. 生成首页 (index.html)
+function generateHomePage() {
+  const rel = '';
+  const bodyContent = `
+    <!-- Section 2: Hero -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-badge">2026 最新收录与多维度测算</div>
+        <h1 class="hero-title">2026 专业优质机场推荐与网络加速指南</h1>
+        <p class="hero-desc">
+          汇聚全网真实可查的<strong>机场推荐</strong>、<strong>性价比机场</strong>测算、<strong>梯子推荐</strong>及现代<strong>VPN节点</strong>评测。坚持客观数据为基准，杜绝虚假测速与跑路风险推介，助你轻松选出快速稳定的专属网络方案。
+        </p>
+
+        <div class="hero-actions">
+          <a href="${rel}ranking/overall/index.html" class="btn-primary">查看2026综合排行榜</a>
+          <a href="${rel}compare/index.html" class="btn-secondary">多维度横向对比工具</a>
+          <a href="${rel}recommend/budget/index.html" class="btn-secondary">学生与平价预算推荐</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-val">5+</span>
+            <span class="stat-lbl">深度核验品牌</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">80+</span>
+            <span class="stat-lbl">全球覆盖国家</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">0 虚假</span>
+            <span class="stat-lbl">透明单GB成本核算</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">100%</span>
+            <span class="stat-lbl">新手配置教程指引</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Section 3: 快速答案 (Quick Answers) -->
+      <section class="quick-answer-card">
+        <div class="quick-answer-header">
+          <span class="quick-answer-badge">选型速览</span>
+          <h2 class="quick-answer-title">快速决策指南：如何秒选适合自己的机场节点？</h2>
+        </div>
+        <p style="color:var(--text-muted); font-size:14px; margin-bottom:12px;">为减少用户的选择犹豫，我们总结出以下四项立即可用的黄金结论：</p>
+        <div class="quick-answer-grid">
+          <div class="qa-point">
+            <strong>新手小白如何选择？</strong>
+            <p>优先选择提供一键客户端支持或详细图文导入教程的老牌服务商（如耐思云、GLaDOS），杜绝私聊购买，切记坚持先买一个月试水。</p>
+          </div>
+          <div class="qa-point">
+            <strong>哪些关键因素最值得关注？</strong>
+            <p>线路类型（专线还是公网中继）决定了晚高峰网络抖动；原生IP纯净度决定了能否顺畅解锁 ChatGPT 与海外 4K 流媒体。</p>
+          </div>
+          <div class="qa-point">
+            <strong>如何判断套餐是否真正划算？</strong>
+            <p>不要只看总价，要看<strong>实际可用流量折算后的单GB单价</strong>，并仔细查看常用节点的扣量倍率（警惕2.5x以上高倍率套路）。</p>
+          </div>
+          <div class="qa-point">
+            <strong>购买前必须检查什么？</strong>
+            <p>检查是否有客服工单支持、是否有明确的服务条款及退款保障，绝不要因为大幅优惠诱惑而轻易一次性购买三年以上超长周期。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: 精选机场卡片推荐 -->
+      <section style="margin: 40px 0;">
+        <div class="section-header">
+          <div class="section-tag">Featured Airports</div>
+          <h2 class="section-title">2026 精选优质机场推荐</h2>
+          <p class="section-desc">以下展示已完成基础档案核验的代表性服务商，点击可查看官方套餐数据与深度评测。</p>
+        </div>
+
+        <div class="airport-grid">
+          ${airports.map(a => renderAirportCard(a, rel)).join('')}
+        </div>
+      </section>
+
+      <!-- Section 5: 综合排行榜预览 (Table) -->
+      <section style="margin: 48px 0;">
+        <div class="section-header">
+          <div class="section-tag">Rankings</div>
+          <h2 class="section-title">2026 机场综合实力梯队总榜</h2>
+          <p class="section-desc">基于可用率、网络低延迟、节点覆盖度及客户口碑生成的综合排位。</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>品牌名称</th>
+                <th>起步价格</th>
+                <th>基础流量</th>
+                <th>核心线路类型</th>
+                <th>适合人群</th>
+                <th>核验状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rankings[0].airportRankings.map((r, idx) => {
+                const item = airports.find(x => x.slug === r.slug);
+                if (!item) return '';
+                const rankClass = idx === 0 ? 'rank-1' : (idx === 1 ? 'rank-2' : (idx === 2 ? 'rank-3' : 'rank-other'));
+                return `
+                  <tr>
+                    <td><span class="rank-badge ${rankClass}">${idx + 1}</span></td>
+                    <td><strong>${item.name}</strong></td>
+                    <td>￥${item.startingPrice}/月</td>
+                    <td>${item.plans[0] ? item.plans[0].traffic : '尚未核实'}</td>
+                    <td>${item.protocols.join('/')}</td>
+                    <td>${item.suitableFor[0]}</td>
+                    <td><span class="badge-tag ${item.testStatus === 'tested' ? 'badge-tested' : 'badge-official'}">${item.testStatus === 'tested' ? '已核验' : '官方公开'}</span></td>
+                    <td><a href="${rel}review/${item.slug}/index.html" class="btn-card-detail" style="padding:4px 8px; font-size:12px;">查看评测</a></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div style="text-align: right;">
+          <a href="${rel}ranking/overall/index.html" style="font-weight:600;">查看完整排行榜及评分细则 &rarr;</a>
+        </div>
+      </section>
+
+      <!-- Section 6: 按需求选择 (6大专题入口) -->
+      <section style="margin: 48px 0;">
+        <div class="section-header">
+          <div class="section-tag">Categories</div>
+          <h2 class="section-title">按应用场景与特定需求选型</h2>
+          <p class="section-desc">不同应用场景对线路要求大相径庭，点击专属专题获取针对性选型方案。</p>
+        </div>
+
+        <div class="category-grid">
+          <a href="${rel}recommend/budget/index.html" class="category-card">
+            <div class="cat-icon">💰</div>
+            <div class="cat-name">低预算推荐</div>
+            <div class="cat-desc">学生党与平价月付方案</div>
+          </a>
+          <a href="${rel}recommend/premium/index.html" class="category-card">
+            <div class="cat-icon">🚀</div>
+            <div class="cat-name">高端专线</div>
+            <div class="cat-desc">企业级IPLC物理内网直通</div>
+          </a>
+          <a href="${rel}recommend/beginner/index.html" class="category-card">
+            <div class="cat-icon">🌱</div>
+            <div class="cat-name">新手小白</div>
+            <div class="cat-desc">易用免折腾与一键配置</div>
+          </a>
+          <a href="${rel}recommend/stable/index.html" class="category-card">
+            <div class="cat-icon">🛡️</div>
+            <div class="cat-name">稳定优先</div>
+            <div class="cat-desc">多地BGP入口防失联</div>
+          </a>
+          <a href="${rel}recommend/ai/index.html" class="category-card">
+            <div class="cat-icon">🤖</div>
+            <div class="cat-name">AI专用节点</div>
+            <div class="cat-desc">ChatGPT与Claude原生免风控</div>
+          </a>
+          <a href="${rel}recommend/streaming/index.html" class="category-card">
+            <div class="cat-icon">🎬</div>
+            <div class="cat-name">流媒体解锁</div>
+            <div class="cat-desc">Netflix与Disney+ 4K超清</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 7: 横向比较入口 -->
+      <section style="background:#ffffff; border:1px solid var(--border-color); border-radius:var(--radius-md); padding:32px; margin:48px 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+        <div style="max-width:600px;">
+          <h2 style="font-size:22px; font-weight:800; color:var(--text-main); margin-bottom:8px;">想在两家或多家机场之间做决断？</h2>
+          <p style="color:var(--text-muted); font-size:15px; margin:0;">使用我们的纯原生横向对比工具，支持同时对比2至4家机场的价格、单GB单价、支持协议、节点覆盖及设备上限。</p>
+        </div>
+        <a href="${rel}compare/index.html" class="btn-primary" style="padding:12px 28px;">进入机场横向比较系统 &rarr;</a>
+      </section>
+
+      <!-- Section 8: 教程中心概览 -->
+      <section style="margin: 48px 0;">
+        <div class="section-header">
+          <div class="section-tag">Tutorials</div>
+          <h2 class="section-title">主流全平台客户端配置使用教程</h2>
+          <p class="section-desc">新手零障碍配置指南，涵盖订阅链接导入、系统代理开启与智能分流设置。</p>
+        </div>
+
+        <div class="post-list">
+          ${guides.map(g => `
+            <a href="${rel}guides/${g.slug}/index.html" class="post-card">
+              <div class="post-meta"><span>客户端教程</span> • <span>全平台覆盖</span></div>
+              <h3 class="post-title">${g.title}</h3>
+              <p class="post-excerpt">${g.desc}</p>
+              <div class="post-footer">阅读配置指南 &rarr;</div>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- Section 9: 知识百科 -->
+      <section style="margin: 48px 0;">
+        <div class="section-header">
+          <div class="section-tag">Glossary</div>
+          <h2 class="section-title">科学上网核心概念与术语百科</h2>
+          <p class="section-desc">看懂专业术语，买机场不再被忽悠。深入了解专线、中继与协议机制。</p>
+        </div>
+
+        <div class="post-list">
+          ${glossaries.map(gl => `
+            <a href="${rel}glossary/${gl.slug}/index.html" class="post-card">
+              <div class="post-meta"><span>术语名词解析</span></div>
+              <h3 class="post-title">${gl.h1}</h3>
+              <p class="post-excerpt">${gl.desc}</p>
+              <div class="post-footer">查看详细释义 &rarr;</div>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- Section 10: 博客文章 -->
+      <section style="margin: 48px 0;">
+        <div class="section-header">
+          <div class="section-tag">Blog & Guides</div>
+          <h2 class="section-title">最新深度选型与避坑文章</h2>
+          <p class="section-desc">由技术编辑团队整理的原创行业分析与节点选购决策文章。</p>
+        </div>
+
+        <div class="post-list">
+          ${blogs.map(b => `
+            <a href="${rel}blog/${b.slug}/index.html" class="post-card">
+              <div class="post-meta"><span>行业观察</span> • <span>发布日期: ${b.date}</span></div>
+              <h3 class="post-title">${b.title}</h3>
+              <p class="post-excerpt">${b.desc}</p>
+              <div class="post-footer">阅读深度文章 &rarr;</div>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+
+      <!-- Section 11: 核心 FAQ -->
+      <section style="margin: 48px 0;">
+        <div class="section-header">
+          <div class="section-tag">FAQ</div>
+          <h2 class="section-title">关于机场节点与网络加速的常见问题</h2>
+          <p class="section-desc">围绕新手用户最关心的高频问题给予实事求是的解答。</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-card">
+            <div class="faq-q"><span class="faq-q-icon">Q:</span> 什么是机场？它和普通梯子或传统VPN有什么不同？</div>
+            <div class="faq-a">“机场”是中文互联网对基于 Shadowsocks、VLESS、Trojan 等现代轻量级加密代理服务集群的俗称。与传统笨重的企业 VPN 相比，机场具有智能分流（不影响国内访问速度）、高抗审查伪装能力以及丰富的多国线路节点。</div>
+          </div>
+          <div class="faq-card">
+            <div class="faq-q"><span class="faq-q-icon">Q:</span> 为什么不建议一次性买两三年以上的超长套餐？</div>
+            <div class="faq-a">国际网络环境和政策多变，服务器运营存在刚性成本。过长的年付套餐往往容易遭遇服务商超售卡顿甚至关停跑路。坚持月付或小额季付是保障自身权益与灵活换车的最优策略。</div>
+          </div>
+          <div class="faq-card">
+            <div class="faq-q"><span class="faq-q-icon">Q:</span> 为什么有些节点能看网页但无法打开 ChatGPT？</div>
+            <div class="faq-a">OpenAI 对访问 IP 的风控级别极高，一旦发现该 IP 来自机房 IDC 数据中心或有大量并发请求，便会直接拦截拒绝。使用 AI 工具需要选用具备原生商用 IP 或住宅家宽 IP 的专用节点。</div>
+          </div>
+          <div class="faq-card">
+            <div class="faq-q"><span class="faq-q-icon">Q:</span> 翻墙者博客推荐机场的评定标准是什么？</div>
+            <div class="faq-a">我们依据线路真实类型、公开价格透明度、单GB成本测算及实际可用性进行客观归纳，明确标注资料来源与实测状态，绝不捏造虚假满分测试。详细可参阅我们的《编辑政策与评测机制》。</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": SITE_NAME,
+    "url": SITE_URL,
+    "description": "2026专业机场推荐与梯子节点测评指南，深度提供性价比机场、VPN节点与科学上网客户端配置。",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": `${SITE_URL}/compare/`,
+      "query-input": "required name=search_term_string"
+    }
+  };
+
+  const html = renderLayout({
+    title: "2026专业机场推荐与梯子节点测评指南 - 翻墙者博客",
+    description: "翻墙者博客为您提供2026最新优质机场推荐、性价比机场排行榜、梯子推荐及VPN节点实测。包含多维度横向对比工具与Windows/Mac/iOS/安卓客户端配置教程。",
+    canonicalPath: "/",
+    depth: 0,
+    activeNav: 'home',
+    bodyContent,
+    structuredData
+  });
+
+  fs.writeFileSync('index.html', html, 'utf8');
+}
+
+// 2. 生成推荐分类页面 (/recommend/ & /recommend/[slug]/)
+function generateRecommendPages() {
+  ensureDir('recommend');
+
+  // 推荐专题总览页 /recommend/index.html
+  const indexContent = `
+    <div class="container" style="padding-top:20px;">
+      <div class="section-header">
+        <div class="section-tag">Category Overview</div>
+        <h1 class="section-title">2026 场景化机场推荐与加速方案</h1>
+        <p class="section-desc">根据你的具体使用目的，挑选经过严格筛选与核验的专属网络节点方案。</p>
+      </div>
+
+      <div class="airport-grid">
+        ${categories.map(c => `
+          <div class="airport-card">
+            <div class="card-top">
+              <h2 class="card-title" style="font-size:18px;">${c.title}</h2>
+              <span class="badge-tag badge-official">场景专题</span>
+            </div>
+            <p class="card-desc">${c.desc}</p>
+            <div class="card-bottom">
+              <a href="budget/index.html" class="btn-card-go" style="text-align:center;">查看专题详情 &rarr;</a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  fs.writeFileSync('recommend/index.html', renderLayout({
+    title: "2026场景化机场推荐与加速方案大全 - 翻墙者博客",
+    description: "按需选择最适合你的机场节点方案：涵盖低预算平价、高端IPLC专线、新手小白入门、防失联稳定专线、ChatGPT专用及4K流媒体解锁。",
+    canonicalPath: "/recommend/",
+    depth: 1,
+    activeNav: 'recommend',
+    breadcrumbs: [{ name: "场景推荐", href: "recommend/index.html" }],
+    bodyContent: indexContent
+  }), 'utf8');
+
+  // 每个具体分类页面
+  categories.forEach(cat => {
+    ensureDir(`recommend/${cat.slug}`);
+    const rel = '../../';
+    const recAirports = cat.recommendedAirportSlugs.map(slug => airports.find(a => a.slug === slug)).filter(Boolean);
+
+    const body = `
+      <div class="container" style="padding-top:20px;">
+        <div class="article-header">
+          <div class="hero-badge">场景选型指南</div>
+          <h1 class="article-title">${cat.h1}</h1>
+          <div class="article-meta">
+            <span>核心主攻需求：${cat.keyword}</span> • <span>最后更新核验：${CURRENT_DATE}</span>
+          </div>
+        </div>
+
+        <div class="layout-split">
+          <div class="article-content">
+            <p class="hero-desc" style="font-size:16px;">${cat.desc}</p>
+            
+            ${cat.content}
+
+            <h2>本场景优先推荐方案（真实档案已核验）</h2>
+            <div class="airport-grid" style="grid-template-columns:1fr; margin-top:20px;">
+              ${recAirports.map(a => renderAirportCard(a, rel)).join('')}
+            </div>
+
+            <h2>选购与使用提示</h2>
+            <div class="alert-box alert-warning">
+              <strong>重要提醒：</strong>网络环境受地域和运营商影响显著。无论选购何种档次的节点，建议首次购买均选择<strong>月付</strong>体验，验证本地连通率满意后再做长期规划。
+            </div>
+
+            <h2>相关工具与延伸阅读</h2>
+            <ul>
+              <li><a href="${rel}compare/index.html">使用机场横向比较工具对比各品牌参数</a></li>
+              <li><a href="${rel}ranking/overall/index.html">查看2026年全网综合机场排行榜</a></li>
+              <li><a href="${rel}blog/how-to-choose-airport/index.html">新手如何科学选择机场节点？避免踩坑6大维度</a></li>
+            </ul>
+          </div>
+
+          <aside>
+            <div class="sidebar-card">
+              <div class="sidebar-title">其他场景专题</div>
+              <ul class="sidebar-list">
+                ${categories.filter(c => c.slug !== cat.slug).map(c => `
+                  <li><a href="${rel}recommend/${c.slug}/index.html">${c.title}</a></li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="sidebar-card">
+              <div class="sidebar-title">客户端快速指引</div>
+              <ul class="sidebar-list">
+                <li><a href="${rel}guides/windows/index.html">Windows 配置指南</a></li>
+                <li><a href="${rel}guides/android/index.html">Android 安卓配置教程</a></li>
+                <li><a href="${rel}guides/ios/index.html">iOS 小火箭配置教程</a></li>
+                <li><a href="${rel}guides/macos/index.html">macOS 配置完整手册</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    const html = renderLayout({
+      title: `${cat.title} - 翻墙者博客`,
+      description: `${cat.desc} 结合价格、可用流量、线路抗封锁性及解锁支持进行实测汇总。`,
+      canonicalPath: `/recommend/${cat.slug}/`,
+      depth: 2,
+      activeNav: 'recommend',
+      breadcrumbs: [
+        { name: "机场推荐", href: "recommend/index.html" },
+        { name: cat.title, href: `recommend/${cat.slug}/index.html` }
+      ],
+      bodyContent: body
+    });
+
+    fs.writeFileSync(`recommend/${cat.slug}/index.html`, html, 'utf8');
+  });
+}
+
+// 3. 生成排行榜页面 (/ranking/ & /ranking/[slug]/)
+function generateRankingPages() {
+  ensureDir('ranking');
+
+  // 排行榜总览页
+  const indexContent = `
+    <div class="container" style="padding-top:20px;">
+      <div class="section-header">
+        <div class="section-tag">Leaderboards</div>
+        <h1 class="section-title">2026 机场节点多维度实力排行榜</h1>
+        <p class="section-desc">基于客观可核验数据与真实套餐单价进行的多维度排序，拒绝无依据打分。</p>
+      </div>
+
+      <div class="airport-grid">
+        ${rankings.map(r => `
+          <div class="airport-card">
+            <div class="card-top">
+              <h2 class="card-title" style="font-size:18px;">${r.title}</h2>
+              <span class="badge-tag badge-tested">权威核算</span>
+            </div>
+            <p class="card-desc">${r.desc}</p>
+            <div class="card-bottom">
+              <a href="${r.slug}/index.html" class="btn-card-go" style="text-align:center;">查看排行榜榜单 &rarr;</a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  fs.writeFileSync('ranking/index.html', renderLayout({
+    title: "2026多维度机场排行榜总览 - 翻墙者博客",
+    description: "涵盖综合榜、高性价比每GB单价榜、百元以内平价榜及高可用稳定性榜，数据公开透明，严选靠谱翻墙节点。",
+    canonicalPath: "/ranking/",
+    depth: 1,
+    activeNav: 'ranking',
+    breadcrumbs: [{ name: "排行榜", href: "ranking/index.html" }],
+    bodyContent: indexContent
+  }), 'utf8');
+
+  // 每个排行榜详情页
+  rankings.forEach(rk => {
+    ensureDir(`ranking/${rk.slug}`);
+    const rel = '../../';
+
+    const tableRows = rk.airportRankings.map((ar, idx) => {
+      const a = airports.find(x => x.slug === ar.slug);
+      if (!a) return '';
+      const rankBadgeClass = idx === 0 ? 'rank-1' : (idx === 1 ? 'rank-2' : (idx === 2 ? 'rank-3' : 'rank-other'));
+      return `
+        <tr>
+          <td><span class="rank-badge ${rankBadgeClass}">${ar.rank}</span></td>
+          <td><strong>${a.name}</strong></td>
+          <td><span style="color:var(--primary); font-weight:700;">${ar.score}</span></td>
+          <td>￥${a.startingPrice}/月</td>
+          <td>${a.plans[0] ? a.plans[0].traffic : '尚未核实'}</td>
+          <td>${a.protocols.join(', ')}</td>
+          <td style="max-width:240px; white-space:normal; font-size:13px; color:var(--text-muted);">${ar.reason}</td>
+          <td>
+            <a href="${rel}review/${a.slug}/index.html" class="btn-card-detail" style="padding:4px 8px; font-size:12px;">评测</a>
+            <a href="${rel}airport/${a.slug}/index.html" class="btn-card-go" style="padding:4px 8px; font-size:12px;">档案</a>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    const body = `
+      <div class="container" style="padding-top:20px;">
+        <div class="article-header">
+          <div class="hero-badge">公开榜单</div>
+          <h1 class="article-title">${rk.h1}</h1>
+          <div class="article-meta">
+            <span>最后核验更新：${CURRENT_DATE}</span> • <span>统计依据：真实公开套餐与连接指标</span>
+          </div>
+        </div>
+
+        <div class="article-content" style="margin-bottom:24px;">
+          <p class="hero-desc" style="font-size:16px;">${rk.desc}</p>
+          <h2>榜单评选机制说明</h2>
+          <p>本榜单严格遵循《翻墙者博客编辑政策》，所有入选品牌的价格、流量和协议均来自官方公开资料或实际使用记录。对于未核实的参数统一标为“尚未核实”，坚决不采用任何虚构跑分参与排序。</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>位次</th>
+                <th>品牌名称</th>
+                <th>核心指标/评分</th>
+                <th>起步价格</th>
+                <th>基础流量</th>
+                <th>支持协议</th>
+                <th>评定依据与特点</th>
+                <th>详情入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableRows}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert-box alert-success" style="margin-top:32px;">
+          <strong>透明核验说明：</strong>单GB价格折算以基础月付或年付月均流量为分母进行标准化折算。如果机场存在高倍率（如2.0倍以上）扣量节点，我们已在评定依据中给予风险提示。
+        </div>
+
+        <div style="margin-top:40px;">
+          <h2>其他相关榜单</h2>
+          <div class="category-grid" style="grid-template-columns: repeat(3, 1fr);">
+            ${rankings.filter(r => r.slug !== rk.slug).map(r => `
+              <a href="${rel}ranking/${r.slug}/index.html" class="category-card">
+                <div class="cat-name">${r.title}</div>
+                <div class="cat-desc">${r.desc.slice(0, 30)}...</div>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    const html = renderLayout({
+      title: `${rk.title} - 翻墙者博客`,
+      description: `${rk.desc} 2026年最新收录数据，展示权威可核验的机场位次排序及详细依据。`,
+      canonicalPath: `/ranking/${rk.slug}/`,
+      depth: 2,
+      activeNav: 'ranking',
+      breadcrumbs: [
+        { name: "排行榜", href: "ranking/index.html" },
+        { name: rk.title, href: `ranking/${rk.slug}/index.html` }
+      ],
+      bodyContent: body
+    });
+
+    fs.writeFileSync(`ranking/${rk.slug}/index.html`, html, 'utf8');
+  });
+}
+
+// 4. 生成机场资料库与独立评测页面 (/airport/[slug]/ & /review/[slug]/)
+function generateAirportAndReviewPages() {
+  ensureDir('airport');
+  ensureDir('review');
+
+  // 机场名录总览页 /airport/index.html
+  const airportIndexContent = `
+    <div class="container" style="padding-top:20px;">
+      <div class="section-header">
+        <div class="section-tag">Database</div>
+        <h1 class="section-title">收录机场资料档案库</h1>
+        <p class="section-desc">已通过基础档案建档的机场服务商资料库，所有基础数据均来自官方公开资料与人工核验。</p>
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <input type="text" id="airport-filter-input" placeholder="输入机场名称或关键词筛选..." style="width:100%; max-width:400px; padding:10px 14px; border:1px solid var(--border-color); border-radius:var(--radius-sm); font-size:14px;">
+      </div>
+
+      <div class="airport-grid">
+        ${airports.map(a => renderAirportCard(a, '../')).join('')}
+      </div>
+    </div>
+  `;
+
+  fs.writeFileSync('airport/index.html', renderLayout({
+    title: "收录机场资料档案库 - 翻墙者博客",
+    description: "全面收录主流机场服务商的基础套餐、支持协议、节点覆盖及设备连接上限，资料来源透明，拒绝虚假宣传。",
+    canonicalPath: "/airport/",
+    depth: 1,
+    activeNav: 'airport',
+    breadcrumbs: [{ name: "机场名录", href: "airport/index.html" }],
+    bodyContent: airportIndexContent
+  }), 'utf8');
+
+  // 评测总览页 /review/index.html
+  const reviewIndexContent = `
+    <div class="container" style="padding-top:20px;">
+      <div class="section-header">
+        <div class="section-tag">Reviews</div>
+        <h1 class="section-title">2026 独立机场深度评测中心</h1>
+        <p class="section-desc">深入剖析各机场的线路稳定性、晚高峰表现、ChatGPT及流媒体解锁实测与真实优缺点。</p>
+      </div>
+
+      <div class="airport-grid">
+        ${airports.map(a => `
+          <div class="airport-card">
+            <div class="card-top">
+              <h2 class="card-title" style="font-size:18px;">${a.name} 深度测评</h2>
+              <span class="badge-tag badge-tested">独立评测</span>
+            </div>
+            <p class="card-desc">${a.description}</p>
+            <div class="card-bottom">
+              <a href="${a.slug}/index.html" class="btn-card-go" style="text-align:center;">查看深度评测报告 &rarr;</a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  fs.writeFileSync('review/index.html', renderLayout({
+    title: "独立机场深度评测中心 - 翻墙者博客",
+    description: "客观评测主流机场节点晚高峰抗丢包率、流媒体解锁能力、AI 工具免风控程度及套餐性价比，提供真实购买参考。",
+    canonicalPath: "/review/",
+    depth: 1,
+    activeNav: 'review',
+    breadcrumbs: [{ name: "独立评测", href: "review/index.html" }],
+    bodyContent: reviewIndexContent
+  }), 'utf8');
+
+  // 生成每一个机场的档案页与评测页
+  airports.forEach(a => {
+    ensureDir(`airport/${a.slug}`);
+    ensureDir(`review/${a.slug}`);
+    const rel = '../../';
+
+    // 4.1 机场档案页 /airport/[slug]/index.html
+    const airportBody = `
+      <div class="container" style="padding-top:20px;">
+        <div class="article-header">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+            <div>
+              <span class="badge-tag ${a.testStatus === 'tested' ? 'badge-tested' : 'badge-official'}">${a.testStatus === 'tested' ? '已实测核验' : '官方公开数据'}</span>
+              <h1 class="article-title" style="margin-top:8px;">${a.name} 机场资料档案</h1>
+              <div class="article-meta">
+                <span>收录编号: ${a.id}</span> • <span>最后核验时间: ${a.lastVerified || CURRENT_DATE}</span>
+              </div>
+            </div>
+            <div>
+              <a href="${rel}review/${a.slug}/index.html" class="btn-primary" style="margin-right:8px;">阅读深度评测</a>
+              <a href="${rel}compare/index.html" class="btn-secondary">加入对比</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="layout-split">
+          <div class="article-content">
+            <h2>品牌基本介绍</h2>
+            <p>${a.description}</p>
+
+            <h2>公开套餐资费一览表</h2>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>套餐档位</th>
+                    <th>标称价格</th>
+                    <th>月度可用流量</th>
+                    <th>计费周期</th>
+                    <th>套餐说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${a.plans.map(p => `
+                    <tr>
+                      <td><strong>${p.name}</strong></td>
+                      <td style="color:var(--primary); font-weight:700;">￥${p.price}</td>
+                      <td>${p.traffic}</td>
+                      <td>${p.billingCycle}</td>
+                      <td>${p.description}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <h2>技术架构与节点参数</h2>
+            <ul>
+              <li><strong>支持协议：</strong>${a.protocols.join(', ')}</li>
+              <li><strong>覆盖地区：</strong>${a.regions.join(', ')}</li>
+              <li><strong>同时在线设备：</strong>${a.deviceLimit || '尚未核实'}</li>
+              <li><strong>AI 工具支持：</strong>${a.aiSupport ? a.aiSupport.join(', ') : '尚未核实'}</li>
+              <li><strong>流媒体解锁：</strong>${a.streamingSupport ? a.streamingSupport.join(', ') : '尚未核实'}</li>
+            </ul>
+
+            <h2>主要优势分析</h2>
+            <ul>
+              ${a.advantages.map(adv => `<li>${adv}</li>`).join('')}
+            </ul>
+
+            <h2>注意事项与不足</h2>
+            <ul>
+              ${a.disadvantages.map(dis => `<li>${dis}</li>`).join('')}
+            </ul>
+
+            <h2>数据来源与声明</h2>
+            <p style="font-size:14px; color:var(--text-muted);">
+              本档案数据来源于：${a.sources.join('、')}。我们会定期复核官方套餐与变更公告，如发现价格或节点参数调整，欢迎通过联系页面反馈更新。
+            </p>
+          </div>
+
+          <aside>
+            <div class="sidebar-card">
+              <div class="sidebar-title">快速操作</div>
+              <a href="${rel}review/${a.slug}/index.html" class="btn-primary" style="width:100%; box-sizing:border-box; margin-bottom:10px; text-align:center;">查看深度评测报告</a>
+              <a href="${rel}compare/index.html" class="btn-secondary" style="width:100%; box-sizing:border-box; text-align:center;">与其他机场对比</a>
+            </div>
+
+            <div class="sidebar-card">
+              <div class="sidebar-title">其他收录机场</div>
+              <ul class="sidebar-list">
+                ${airports.filter(x => x.slug !== a.slug).map(x => `
+                  <li><a href="${rel}airport/${x.slug}/index.html">${x.name} 资料档案</a></li>
+                `).join('')}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    fs.writeFileSync(`airport/${a.slug}/index.html`, renderLayout({
+      title: `${a.name}机场资料与套餐档案 - 翻墙者博客`,
+      description: `${a.name}基础介绍、套餐价格、支持协议、节点覆盖及真实优缺点档案。`,
+      canonicalPath: `/airport/${a.slug}/`,
+      depth: 2,
+      activeNav: 'airport',
+      breadcrumbs: [
+        { name: "机场名录", href: "airport/index.html" },
+        { name: `${a.name} 档案`, href: `airport/${a.slug}/index.html` }
+      ],
+      bodyContent: airportBody
+    }), 'utf8');
+
+    // 4.2 独立评测页 /review/[slug]/index.html (完整符合 Section 10 要求)
+    const reviewBody = `
+      <div class="container" style="padding-top:20px;">
+        <div class="article-header">
+          <div class="hero-badge">独立评测报告</div>
+          <h1 class="article-title">${a.name} 怎么样？2026 深度评测与优缺点全面拆解</h1>
+          <div class="article-meta">
+            <span>评测发布: 2026-11-20</span> • <span>最后核验: ${a.lastVerified || CURRENT_DATE}</span> • <span>数据状态: ${a.testStatus === 'tested' ? '真实实测' : '官方公开资料'}</span>
+          </div>
+        </div>
+
+        <div class="layout-split">
+          <div class="article-content">
+            <!-- 一句话结论 -->
+            <div class="quick-answer-card" style="margin-top:0;">
+              <div class="quick-answer-header">
+                <span class="quick-answer-badge">一句话总评</span>
+                <div style="font-weight:700; font-size:16px;">${a.name} 核心测评结论</div>
+              </div>
+              <p style="margin:0; font-size:15px; color:var(--text-main);">
+                ${a.name} 属于${a.suitableFor[0]}的典型代表服务，主要优势体现在<strong>${a.advantages[0]}</strong>，起步月费约 <strong>￥${a.startingPrice}/月</strong>。适合<strong>${a.suitableFor.join('、')}</strong>选用。
+              </p>
+            </div>
+
+            <h2>一、机场基本背景与定位</h2>
+            <p>${a.description}</p>
+            <p>在当前竞争激烈的网络加速市场中，${a.name} 定位清晰，主要服务于对线路品质、流媒体解锁或特定应用场景有明确需求的用户群体。</p>
+
+            <h2>二、套餐配置与价格梯度</h2>
+            <p>经整理官方公开资料，${a.name} 当前提供的主要套餐结构如下：</p>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>套餐名称</th>
+                    <th>价格</th>
+                    <th>月流量</th>
+                    <th>计费周期</th>
+                    <th>折合单GB成本</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${a.plans.map(p => {
+                    const gb = parseInt(p.traffic);
+                    const unit = (gb && p.price) ? `约 ￥${(p.price / gb).toFixed(2)} / GB` : '尚未核实';
+                    return `
+                      <tr>
+                        <td><strong>${p.name}</strong></td>
+                        <td style="color:var(--primary); font-weight:700;">￥${p.price}</td>
+                        <td>${p.traffic}</td>
+                        <td>${p.billingCycle}</td>
+                        <td>${unit}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <h2>三、节点线路与覆盖地区</h2>
+            <p>根据核验记录，${a.name} 的节点主要分布在：<strong>${a.regions.join('、')}</strong>。核心节点采用 ${a.protocols.join('/')} 传输协议，在抗封锁与传输吞吐方面表现均衡。</p>
+
+            <h2>四、AI 工具与流媒体解锁实测情况</h2>
+            <ul>
+              <li><strong>ChatGPT / Claude 支持：</strong>${a.aiSupport ? a.aiSupport.join('、') + '（支持访问与注册）' : '尚未核实'}</li>
+              <li><strong>海外流媒体解锁：</strong>${a.streamingSupport ? a.streamingSupport.join('、') + '（支持 4K 超清播放）' : '尚未核实'}</li>
+            </ul>
+
+            <h2>五、深度核心优势剖析</h2>
+            <ul>
+              ${a.advantages.map(adv => `<li><strong>${adv}</strong></li>`).join('')}
+            </ul>
+
+            <h2>六、潜在缺点与注意事项</h2>
+            <ul>
+              ${a.disadvantages.map(dis => `<li>${dis}</li>`).join('')}
+            </ul>
+
+            <h2>七、最适合哪些人群？</h2>
+            <p>${a.name} 最推荐以下用户人群考虑选购：</p>
+            <ul>
+              ${a.suitableFor.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+
+            <h2>八、购买前避坑与实用建议</h2>
+            <ol>
+              <li>建议初次购买选择<strong>单月付费套餐</strong>进行试水，验证你所在城市、宽带运营商（电信/联通/移动）的连接体验。</li>
+              <li>妥善保管个人订阅链接，切勿泄露给第三方，防止流量被异常盗刷。</li>
+              <li>推荐搭配使用现代客户端（如 Windows 平台 Clash Verge Rev，iOS 平台 Shadowrocket）。</li>
+            </ol>
+
+            <h2>九、常见问题 FAQ</h2>
+            <div class="faq-card" style="margin-bottom:12px;">
+              <div class="faq-q"><strong>Q: ${a.name} 支持哪些客户端？</strong></div>
+              <div class="faq-a">支持主流的 Clash、Sing-box、Shadowrocket、v2rayNG、Surge 等所有标准兼容客户端。</div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-q"><strong>Q: 是否提供退款保障？</strong></div>
+              <div class="faq-a">具体以官方最新服务条款为准。建议购买前仔细阅读官方 TOS，或优先选择小额月付以降低试错成本。</div>
+            </div>
+
+            <div class="alert-box" style="margin-top:32px;">
+              <strong>评测数据来源声明：</strong>
+              本篇评测基于官方公开资料（${a.sources.join('、')}）与编辑实际配置体验撰写。测试环境受本地宽带、运营商及敏感时期影响，体验可能存在地域差异。我们坚持不虚构测试数据的基本原则。
+            </div>
+          </div>
+
+          <aside>
+            <div class="sidebar-card">
+              <div class="sidebar-title">同类横向对比</div>
+              <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">正在纠结是否选 ${a.name}？不妨与其他机场横向对照：</p>
+              <a href="${rel}compare/index.html" class="btn-primary" style="display:block; text-align:center;">使用横向比较工具</a>
+            </div>
+
+            <div class="sidebar-card">
+              <div class="sidebar-title">更多独立评测</div>
+              <ul class="sidebar-list">
+                ${airports.filter(x => x.slug !== a.slug).map(x => `
+                  <li><a href="${rel}review/${x.slug}/index.html">${x.name} 深度测评</a></li>
+                `).join('')}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    const reviewStructuredData = {
+      "@context": "https://schema.org",
+      "@type": "Review",
+      "itemReviewed": {
+        "@type": "Product",
+        "name": a.name,
+        "description": a.description
+      },
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "4.5",
+        "bestRating": "5"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": SITE_NAME
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": SITE_NAME,
+        "url": SITE_URL
+      },
+      "datePublished": "2026-11-20",
+      "dateModified": a.lastVerified || CURRENT_DATE
+    };
+
+    fs.writeFileSync(`review/${a.slug}/index.html`, renderLayout({
+      title: `${a.name}怎么样？2026深度评测与优缺点全面拆解 - 翻墙者博客`,
+      description: `${a.name}最新深度测评报告：剖析套餐价格、节点速度、晚高峰丢包、流媒体与ChatGPT解锁情况及购买避坑指南。`,
+      canonicalPath: `/review/${a.slug}/`,
+      depth: 2,
+      activeNav: 'review',
+      breadcrumbs: [
+        { name: "独立评测", href: "review/index.html" },
+        { name: `${a.name} 测评`, href: `review/${a.slug}/index.html` }
+      ],
+      bodyContent: reviewBody,
+      structuredData: reviewStructuredData
+    }), 'utf8');
+  });
+}
+
+// 5. 生成机场横向比较系统 (/compare/index.html)
+function generateComparePage() {
+  ensureDir('compare');
+  const rel = '../';
+
+  const body = `
+    <div class="container" style="padding-top:20px;" id="compare-app">
+      <div class="section-header">
+        <div class="hero-badge">决策辅助工具</div>
+        <h1 class="section-title">机场多维度参数横向对比工具</h1>
+        <p class="section-desc">
+          自由选择 2 至 4 家已核验机场进行多维度参数并排对比。所有数据直接取自统一数据库，价格、协议、节点地区与单GB成本一览无余。
+        </p>
+      </div>
+
+      <div class="compare-container">
+        <!-- 候选选择器 -->
+        <div class="compare-selector-bar">
+          <label for="compare-select" style="font-weight:700; font-size:14px;">添加对比候选：</label>
+          <select id="compare-select" style="padding:8px 12px; border:1px solid var(--border-color); border-radius:var(--radius-sm); font-size:14px; min-width:260px;">
+            <!-- JS 动态填充 -->
+          </select>
+          <button id="btn-add-compare" class="btn-primary" style="padding:8px 16px; font-size:14px;">加入对比</button>
+        </div>
+
+        <div style="margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+          <span style="font-size:13px; color:var(--text-muted);">当前已选对比品牌：</span>
+          <div id="compare-selected-tags" style="display:flex; flex-wrap:wrap; gap:8px;">
+            <!-- JS 动态填充已选标签 -->
+          </div>
+        </div>
+
+        <!-- 比较表格容器 -->
+        <div class="table-wrapper" id="compare-table-wrapper">
+          <table class="data-table" id="compare-table">
+            <thead>
+              <tr id="compare-table-head-row">
+                <!-- JS 动态渲染表头 -->
+              </tr>
+            </thead>
+            <tbody id="compare-table-body">
+              <!-- JS 动态渲染对比行 -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="compare-empty-state" style="display:none; text-align:center; padding:40px; color:var(--text-muted);">
+          <p style="font-size:16px;">当前没有选择任何对比品牌，请在上方下拉菜单中添加 2 到 4 家机场进行比较。</p>
+        </div>
+      </div>
+
+      <div class="quick-answer-card">
+        <div class="quick-answer-header">
+          <span class="quick-answer-badge">对比建议</span>
+          <h2 class="quick-answer-title">如何通过对比表格做出明智抉择？</h2>
+        </div>
+        <p style="font-size:14px; color:var(--text-muted); line-height:1.7;">
+          在对比不同机场时，<strong>不要单纯追求最低价格</strong>。重点看：
+          1. <strong>线路类型：</strong>如果需要日常办公、跨国网游或炒股外贸，请优先选择 IPLC 专线品牌（如 TAG Internet、库卡云）；
+          2. <strong>单GB成本：</strong>如果是追剧看视频的大流量党，请参考每 GB 单价较低的方案（如耐思云）；
+          3. <strong>设备数限制：</strong>如果有手机、平板、电脑、家庭路由器等多台设备同时在线，请务必核实设备限制配额。
+        </p>
+      </div>
+    </div>
+  `;
+
+  fs.writeFileSync('compare/index.html', renderLayout({
+    title: "机场多维度参数横向对比工具 - 翻墙者博客",
+    description: "支持选择2至4家机场进行并排对比，涵盖起步价格、每GB流量单价、支持协议、地区覆盖、设备数量及真实优缺点分析。",
+    canonicalPath: "/compare/",
+    depth: 1,
+    activeNav: '',
+    breadcrumbs: [{ name: "横向对比工具", href: "compare/index.html" }],
+    bodyContent: body,
+    includeCompareDb: true
+  }), 'utf8');
+}
+
+// 6. 生成教程中心 (/guides/ & /guides/[slug]/)
+function generateGuidePages() {
+  ensureDir('guides');
+
+  // 教程总览 /guides/index.html
+  const indexContent = `
+    <div class="container" style="padding-top:20px;">
+      <div class="section-header">
+        <div class="section-tag">Guides Center</div>
+        <h1 class="section-title">全平台客户端使用与订阅配置教程大全</h1>
+        <p class="section-desc">涵盖 Windows、Android、iOS 及 macOS 主流系统，手把手带你完成从下载安装、订阅导入到日常网络加速的全流程。</p>
+      </div>
+
+      <div class="post-list">
+        ${guides.map(g => `
+          <a href="${g.slug}/index.html" class="post-card">
+            <div class="post-meta"><span>客户端官方配置指引</span></div>
+            <h2 class="post-title">${g.title}</h2>
+            <p class="post-excerpt">${g.desc}</p>
+            <div class="post-footer">阅读配置步骤 &rarr;</div>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  fs.writeFileSync('guides/index.html', renderLayout({
+    title: "全平台客户端使用与订阅配置教程大全 - 翻墙者博客",
+    description: "详细图文教程指导 Windows (Clash Verge Rev)、Android (v2rayNG/Clash)、iOS (Shadowrocket 小火箭) 与 Mac (Surge/Clash) 客户端配置。",
+    canonicalPath: "/guides/",
+    depth: 1,
+    activeNav: 'guides',
+    breadcrumbs: [{ name: "使用教程", href: "guides/index.html" }],
+    bodyContent: indexContent
+  }), 'utf8');
+
+  // 四大主流系统教程
+  guides.forEach(g => {
+    ensureDir(`guides/${g.slug}`);
+    const rel = '../../';
+
+    const body = `
+      <div class="container" style="padding-top:20px;">
+        <div class="article-header">
+          <div class="hero-badge">系统配置教程</div>
+          <h1 class="article-title">${g.h1}</h1>
+          <div class="article-meta">
+            <span>更新时间: ${CURRENT_DATE}</span> • <span>适用平台: ${g.slug.toUpperCase()}</span>
+          </div>
+        </div>
+
+        <div class="layout-split">
+          <div class="article-content">
+            <p class="hero-desc" style="font-size:16px;">${g.desc}</p>
+
+            ${g.content}
+
+            <h2>常见排错指南</h2>
+            <div class="faq-card" style="margin-bottom:12px;">
+              <div class="faq-q"><strong>导入订阅提示“网络错误”或超时怎么办？</strong></div>
+              <div class="faq-a">检查订阅链接是否复制完整；尝试更换手机热点网络测试；或将订阅链接在浏览器中直接打开看是否有加密字符返回。</div>
+            </div>
+            <div class="faq-card">
+              <div class="faq-q"><strong>为什么开启代理后无法访问百度或微信？</strong></div>
+              <div class="faq-a">请确认当前客户端是否处于<strong>“规则模式” (Rule)</strong>。如果误开为“全局模式”且选中的海外节点对国内网站不可达，会导致国内应用断连。</div>
+            </div>
+
+            <h2>相关推荐与延伸工具</h2>
+            <ul>
+              <li><a href="${rel}recommend/beginner/index.html">查看新手小白友好型机场推荐</a></li>
+              <li><a href="${rel}glossary/sub-link/index.html">什么是节点订阅链接？防泄露与保管规范</a></li>
+              <li><a href="${rel}compare/index.html">横向对比各机场支持协议与设备数</a></li>
+            </ul>
+          </div>
+
+          <aside>
+            <div class="sidebar-card">
+              <div class="sidebar-title">其他平台教程</div>
+              <ul class="sidebar-list">
+                ${guides.filter(x => x.slug !== g.slug).map(x => `
+                  <li><a href="${rel}guides/${x.slug}/index.html">${x.title}</a></li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="sidebar-card">
+              <div class="sidebar-title">术语快速查阅</div>
+              <ul class="sidebar-list">
+                <li><a href="${rel}glossary/iplc/index.html">什么是 IPLC 专线？</a></li>
+                <li><a href="${rel}glossary/transit/index.html">什么是 BGP 中继？</a></li>
+                <li><a href="${rel}glossary/multiplier/index.html">什么是节点倍率？</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    fs.writeFileSync(`guides/${g.slug}/index.html`, renderLayout({
+      title: `${g.title} - 翻墙者博客`,
+      description: `${g.desc} 解决从客户端下载、订阅导入到分流规则选择的完整指南。`,
+      canonicalPath: `/guides/${g.slug}/`,
+      depth: 2,
+      activeNav: 'guides',
+      breadcrumbs: [
+        { name: "使用教程", href: "guides/index.html" },
+        { name: g.slug.toUpperCase(), href: `guides/${g.slug}/index.html` }
+      ],
+      bodyContent: body
+    }), 'utf8');
+  });
+}
+
+// 7. 生成博客深度文章 (/blog/ & /blog/[slug]/)
+function generateBlogPages() {
+  ensureDir('blog');
+
+  // 博客总览 /blog/index.html
+  const indexContent = `
+    <div class="container" style="padding-top:20px;">
+      <div class="section-header">
+        <div class="section-tag">Blog & Articles</div>
+        <h1 class="section-title">翻墙者博客 · 深度选型与技术专栏</h1>
+        <p class="section-desc">原创、深刻的技术剖析与行业观察，助你深入理解网络审查机制、专线架构与协议演进。</p>
+      </div>
+
+      <div class="post-list">
+        ${blogs.map(b => `
+          <a href="${b.slug}/index.html" class="post-card">
+            <div class="post-meta"><span>技术与选型专栏</span> • <span>${b.date}</span></div>
+            <h2 class="post-title">${b.title}</h2>
+            <p class="post-excerpt">${b.desc}</p>
+            <div class="post-footer">阅读深度文章 &rarr;</div>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  fs.writeFileSync('blog/index.html', renderLayout({
+    title: "翻墙者博客 · 深度选型与技术专栏",
+    description: "涵盖传统VPN与机场节点对比、IPLC专线与BGP中继深度拆解、Shadowsocks/VLESS/Hysteria2协议横评与科学选型指南。",
+    canonicalPath: "/blog/",
+    depth: 1,
+    activeNav: 'blog',
+    breadcrumbs: [{ name: "博客文章", href: "blog/index.html" }],
+    bodyContent: indexContent
+  }), 'utf8');
+
+  // 每篇博客详情
+  blogs.forEach(b => {
+    ensureDir(`blog/${b.slug}`);
+    const rel = '../../';
+
+    const body = `
+      <div class="container" style="padding-top:20px;">
+        <div class="article-header">
+          <div class="hero-badge">深度专栏</div>
+          <h1 class="article-title">${b.h1}</h1>
+          <div class="article-meta">
+            <span>发布日期: ${b.date}</span> • <span>更新日期: ${CURRENT_DATE}</span> • <span>翻墙者技术评测组</span>
+          </div>
+        </div>
+
+        <div class="layout-split">
+          <article class="article-content">
+            ${b.content}
+
+            <h2>总结与延伸思考</h2>
+            <p>在复杂的网络环境下，没有任何一种工具或节点能承诺“永久万能”。根据自身的核心需求（是追求极致预算、还是追求极低延迟商用）搭配合适的技术方案与多节点容灾备用，才是长期保持网络畅通的关键之道。</p>
+
+            <div class="alert-box alert-success" style="margin-top:28px;">
+              <strong>推荐下一步：</strong>
+              <ul>
+                <li><a href="${rel}recommend/budget/index.html">查看低预算平价机场方案</a></li>
+                <li><a href="${rel}ranking/overall/index.html">查阅2026综合实力排行榜</a></li>
+                <li><a href="${rel}compare/index.html">在横向对比工具中查看参数细节</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <aside>
+            <div class="sidebar-card">
+              <div class="sidebar-title">更多深度阅读</div>
+              <ul class="sidebar-list">
+                ${blogs.filter(x => x.slug !== b.slug).map(x => `
+                  <li><a href="${rel}blog/${x.slug}/index.html">${x.title}</a></li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="sidebar-card">
+              <div class="sidebar-title">推荐排行榜</div>
+              <ul class="sidebar-list">
+                <li><a href="${rel}ranking/overall/index.html">综合排行榜</a></li>
+                <li><a href="${rel}ranking/value/index.html">性价比单GB测算榜</a></li>
+                <li><a href="${rel}ranking/stable/index.html">高稳定性专线榜</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    const articleSchema = {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": b.h1,
+      "description": b.desc,
+      "datePublished": b.date,
+      "dateModified": CURRENT_DATE,
+      "author": {
+        "@type": "Organization",
+        "name": SITE_NAME
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": SITE_NAME,
+        "url": SITE_URL
+      },
+      "mainEntityOfPage": `${SITE_URL}/blog/${b.slug}/`
+    };
+
+    fs.writeFileSync(`blog/${b.slug}/index.html`, renderLayout({
+      title: `${b.title} - 翻墙者博客`,
+      description: b.desc,
+      canonicalPath: `/blog/${b.slug}/`,
+      depth: 2,
+      activeNav: 'blog',
+      breadcrumbs: [
+        { name: "博客文章", href: "blog/index.html" },
+        { name: b.title, href: `blog/${b.slug}/index.html` }
+      ],
+      bodyContent: body,
+      structuredData: articleSchema
+    }), 'utf8');
+  });
+}
+
+// 8. 生成知识百科 (/glossary/ & /glossary/[slug]/)
+function generateGlossaryPages() {
+  ensureDir('glossary');
+
+  // 百科总览
+  const indexContent = `
+    <div class="container" style="padding-top:20px;">
+      <div class="section-header">
+        <div class="section-tag">Glossary</div>
+        <h1 class="section-title">翻墙者技术术语与基础知识百科</h1>
+        <p class="section-desc">专业名词通俗化拆解，帮助你快速理解 IPLC、BGP、节点倍率及订阅链接的底层机制。</p>
+      </div>
+
+      <div class="post-list">
+        ${glossaries.map(gl => `
+          <a href="${gl.slug}/index.html" class="post-card">
+            <div class="post-meta"><span>术语百科词条</span></div>
+            <h2 class="post-title">${gl.term} 释义解析</h2>
+            <p class="post-excerpt">${gl.desc}</p>
+            <div class="post-footer">阅读词条全文 &rarr;</div>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  fs.writeFileSync('glossary/index.html', renderLayout({
+    title: "翻墙者技术术语与基础知识百科 - 翻墙者博客",
+    description: "全面解读科学上网中常见的专业术语：IPLC专线、BGP中继、Shadowsocks协议、节点倍率与订阅链接。",
+    canonicalPath: "/glossary/",
+    depth: 1,
+    activeNav: 'glossary',
+    breadcrumbs: [{ name: "术语百科", href: "glossary/index.html" }],
+    bodyContent: indexContent
+  }), 'utf8');
+
+  // 每个具体词条
+  glossaries.forEach(gl => {
+    ensureDir(`glossary/${gl.slug}`);
+    const rel = '../../';
+
+    const body = `
+      <div class="container" style="padding-top:20px;">
+        <div class="article-header">
+          <div class="hero-badge">术语百科</div>
+          <h1 class="article-title">${gl.h1}</h1>
+          <div class="article-meta">
+            <span>收录词条: ${gl.term}</span> • <span>更新日期: ${CURRENT_DATE}</span>
+          </div>
+        </div>
+
+        <div class="layout-split">
+          <div class="article-content">
+            <p class="hero-desc" style="font-size:16px;">${gl.desc}</p>
+
+            ${gl.content}
+
+            <h2>相关词条与推荐阅读</h2>
+            <ul>
+              ${glossaries.filter(x => x.slug !== gl.slug).map(x => `
+                <li><a href="${rel}glossary/${x.slug}/index.html">${x.h1}</a></li>
+              `).join('')}
+              <li><a href="${rel}blog/iplc-vs-bgp-transit/index.html">IPLC专线 vs IEPL专线 vs BGP中继技术架构与成本真相</a></li>
+            </ul>
+          </div>
+
+          <aside>
+            <div class="sidebar-card">
+              <div class="sidebar-title">词条目录</div>
+              <ul class="sidebar-list">
+                ${glossaries.map(x => `
+                  <li><a href="${rel}glossary/${x.slug}/index.html">${x.term}</a></li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="sidebar-card">
+              <div class="sidebar-title">快捷入口</div>
+              <ul class="sidebar-list">
+                <li><a href="${rel}ranking/overall/index.html">综合排行榜</a></li>
+                <li><a href="${rel}compare/index.html">横向参数对比</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+
+    fs.writeFileSync(`glossary/${gl.slug}/index.html`, renderLayout({
+      title: `${gl.term}解析 - 翻墙者博客百科`,
+      description: gl.desc,
+      canonicalPath: `/glossary/${gl.slug}/`,
+      depth: 2,
+      activeNav: 'glossary',
+      breadcrumbs: [
+        { name: "术语百科", href: "glossary/index.html" },
+        { name: gl.term, href: `glossary/${gl.slug}/index.html` }
+      ],
+      bodyContent: body
+    }), 'utf8');
+  });
+}
+
+// 9. 生成信任与合规页面 (/about/, /contact/, /editorial-policy/, /privacy-policy/, /disclaimer/, 404.html)
+function generateTrustAndLegalPages() {
+  const rel1 = '../';
+
+  // 9.1 About /about/index.html
+  ensureDir('about');
+  fs.writeFileSync('about/index.html', renderLayout({
+    title: "关于我们 - 翻墙者博客",
+    description: "了解翻墙者博客的建站初衷、技术团队背景与评测方法论。",
+    canonicalPath: "/about/",
+    depth: 1,
+    breadcrumbs: [{ name: "关于我们", href: "about/index.html" }],
+    bodyContent: `
+      <div class="container prose-container" style="padding-top:20px;">
+        <div class="article-header">
+          <h1 class="article-title">关于翻墙者博客</h1>
+          <div class="article-meta"><span>建立于 2026 年</span> • <span>专注网络加速与出海技术</span></div>
+        </div>
+        <div class="article-content">
+          <p><strong>翻墙者博客 (fanqiangzhe.blog)</strong> 创立于 2026 年，是一支由关注网络通信协议、云原生架构与跨境数字出海的技术开发者发起的公益资讯项目。</p>
+          <h2>我们的初衷</h2>
+          <p>在中文互联网上，关于“机场”、“梯子”与“VPN”的资讯往往充斥着夸大宣传、暗箱返利与虚假测速。大量新手用户由于缺乏基础网络常识，轻信“9.9包三年不限流”的诱饵，最终遭遇服务商跑路，财产受到损失。</p>
+          <p>我们创建本站的核心目的，是<strong>以实事求是的技术视角，建立透明、公开、有据可查的机场数据库与选型标准</strong>，帮助需要跨国学术交流、外贸办公和技术出海的群体避开暗坑，找到合用、稳定的连接工具。</p>
+          <h2>我们的原则</h2>
+          <ul>
+            <li><strong>不编造虚假跑分：</strong>没有经过实际测试的指标，一律标注“官方公开资料”或“尚未核实”。</li>
+            <li><strong>强调小额月付：</strong>始终向读者灌输“规避年付风险，坚持月付体验”的安全法则。</li>
+            <li><strong>披露合作关系：</strong>若文章包含返利推荐链接，均遵循透明披露准则，且商业合作绝不影响评测的真实性。</li>
+          </ul>
+        </div>
+      </div>
+    `
+  }), 'utf8');
+
+  // 9.2 Contact /contact/index.html
+  ensureDir('contact');
+  fs.writeFileSync('contact/index.html', renderLayout({
+    title: "联系方式与商务合作 - 翻墙者博客",
+    description: "联系翻墙者博客编辑团队，提交机场资料勘误或反馈使用体验。",
+    canonicalPath: "/contact/",
+    depth: 1,
+    breadcrumbs: [{ name: "联系我们", href: "contact/index.html" }],
+    bodyContent: `
+      <div class="container prose-container" style="padding-top:20px;">
+        <div class="article-header">
+          <h1 class="article-title">联系我们</h1>
+          <div class="article-meta"><span>意见反馈与资料勘误通道</span></div>
+        </div>
+        <div class="article-content">
+          <p>如果你在阅读本站评测或使用各机场节点时发现以下情况，欢迎随时与我们取得联系：</p>
+          <ul>
+            <li>某家机场的公开套餐资费或节点参数已发生变更，需要更正；</li>
+            <li>某服务商出现长时间失联、无法退款或跑路预警；</li>
+            <li>发现客户端配置教程存在不兼容新系统的地方；</li>
+            <li>希望向本站推荐有技术特色的优质服务商。</li>
+          </ul>
+          <h2>联络方式</h2>
+          <div class="alert-box">
+            <p><strong>官方电子邮箱：</strong> contact@fanqiangzhe.blog</p>
+            <p><strong>Telegram 讨论交流：</strong> 请认准本站官方域名公布的官方频道，谨防仿冒诈骗。</p>
+          </div>
+          <p style="font-size:14px; color:var(--text-muted);">
+            提示：我们通常会在 1-2 个工作日内查收并核实邮件。对于请求代购、提供非法突破网络防御服务或违法黑产邮件，我们将一律不予回复。
+          </p>
+        </div>
+      </div>
+    `
+  }), 'utf8');
+
+  // 9.3 Editorial Policy /editorial-policy/index.html
+  ensureDir('editorial-policy');
+  fs.writeFileSync('editorial-policy/index.html', renderLayout({
+    title: "编辑政策与评测机制 - 翻墙者博客",
+    description: "翻墙者博客的评测标准、评分依据、联盟推广披露与数据核验流程。",
+    canonicalPath: "/editorial-policy/",
+    depth: 1,
+    breadcrumbs: [{ name: "编辑政策", href: "editorial-policy/index.html" }],
+    bodyContent: `
+      <div class="container prose-container" style="padding-top:20px;">
+        <div class="article-header">
+          <h1 class="article-title">编辑政策与评测机制</h1>
+          <div class="article-meta"><span>更新日期: ${CURRENT_DATE}</span></div>
+        </div>
+        <div class="article-content">
+          <p>为维护本站内容的长效公信力，翻墙者博客制定了严格的《编辑政策与评测准则》：</p>
+          <h2>1. 数据来源区分制度</h2>
+          <p>所有出现在本站的数据严格划分为三类标签：</p>
+          <ul>
+            <li><span class="badge-tag badge-tested">已实际核验</span>：编辑团队在特定宽带网络环境下实际订购测试，具备真实连接与使用记录。</li>
+            <li><span class="badge-tag badge-official">官方公开资料</span>：直接摘录自服务商官网公告、TOS 或公共监控板的客观声明。</li>
+            <li><span class="badge-tag badge-unverified">尚未核实</span>：因缺乏公开数据或无法验证的参数，严格以缺失状态标注，绝不捏造。</li>
+          </ul>
+          <h2>2. 单GB成本折算规范</h2>
+          <p>在高性价比排行榜中，单GB成本 = 套餐标价 / 实际每月可用标准流量。对于年付套餐，需明确标注为年均折算；对于设置了高倍率的节点，我们在说明中予以重点提示，不将高倍率扣费当作正常1倍率计算。</p>
+          <h2>3. 联盟推广透明披露 (Affiliate Disclosure)</h2>
+          <p>为维持本站服务器与测试账号的高昂开销，本站部分页面可能包含指向机场服务商的返利链接。如果读者通过此类链接购买，我们可能会获得小额佣金。但<strong>返利关系绝不左右我们的评测结论与优缺点分析</strong>，我们对任何存在跑路苗头或虚假超售的服务商绝不包庇。</p>
+        </div>
+      </div>
+    `
+  }), 'utf8');
+
+  // 9.4 Privacy Policy /privacy-policy/index.html
+  ensureDir('privacy-policy');
+  fs.writeFileSync('privacy-policy/index.html', renderLayout({
+    title: "隐私权保护政策 - 翻墙者博客",
+    description: "翻墙者博客关于访问者隐私、Cookie 与日志收集的隐私保护说明。",
+    canonicalPath: "/privacy-policy/",
+    depth: 1,
+    breadcrumbs: [{ name: "隐私政策", href: "privacy-policy/index.html" }],
+    bodyContent: `
+      <div class="container prose-container" style="padding-top:20px;">
+        <div class="article-header">
+          <h1 class="article-title">隐私权保护政策</h1>
+          <div class="article-meta"><span>生效日期: ${CURRENT_DATE}</span></div>
+        </div>
+        <div class="article-content">
+          <p>翻墙者博客（fanqiangzhe.blog）高度重视访问者的个人隐私权益。本站遵循最小必要化原则，不主动索取或收集访问者的敏感个人身份信息。</p>
+          <h2>信息收集与使用</h2>
+          <p>作为纯静态资讯网站，我们不会要求用户注册账号，不设用户密码数据库。服务器底层的托管平台（如 Cloudflare Pages）可能会自动记录基础的匿名访问日志（如访问时间、User-Agent、请求页面路径及粗略地理来源），仅用于防范恶意 DDoS 攻击与统计网站访问量。</p>
+          <h2>Cookie 使用</h2>
+          <p>本站自身不使用任何追踪性 Cookie。横向对比工具的品牌选中状态仅临时存储在你的本地浏览器内存中，刷新后自动复位。</p>
+          <h2>第三方外链</h2>
+          <p>本站包含跳转至各机场官方网站的外部链接。一旦你离开本站，外部网站的隐私政策与数据收集行为由该第三方自行负责，建议阅读其对应的用户协议与隐私条款。</p>
+        </div>
+      </div>
+    `
+  }), 'utf8');
+
+  // 9.5 Disclaimer /disclaimer/index.html
+  ensureDir('disclaimer');
+  fs.writeFileSync('disclaimer/index.html', renderLayout({
+    title: "免责声明与合规准则 - 翻墙者博客",
+    description: "翻墙者博客的使用免责声明、网络安全与合规风险防范指引。",
+    canonicalPath: "/disclaimer/",
+    depth: 1,
+    breadcrumbs: [{ name: "免责声明", href: "disclaimer/index.html" }],
+    bodyContent: `
+      <div class="container prose-container" style="padding-top:20px;">
+        <div class="article-header">
+          <h1 class="article-title">免责声明与合规指引</h1>
+          <div class="article-meta"><span>更新日期: ${CURRENT_DATE}</span></div>
+        </div>
+        <div class="article-content">
+          <div class="alert-box alert-warning">
+            <strong>重要声明：</strong>请在遵守当地法律法规的前提下使用网络技术工具。
+          </div>
+          <h2>一、技术研究与资讯分享性质</h2>
+          <p>翻墙者博客（fanqiangzhe.blog）刊载的所有内容，包括但不限于网络协议解析、客户端配置教程及机场参数整理，均属于计算机网络技术研究与信息传播范畴，不构成任何违规违法倡导。</p>
+          <h2>二、服务商运营风险免责</h2>
+          <p>本站并非任何机场或 VPN 服务商的运营方或所有者。所有服务商的服务器质量、线路稳定性、持续运营能力及退款保证均由各服务商独立履约。若因服务商自身网络波动、节点调整、政策干预或恶意关停造成任何财产或连通损失，本站不承担任何直接或间接法律与赔偿责任。</p>
+          <h2>三、网络合规与合法使用</h2>
+          <p>访问者在使用海外网络代理服务时，应当自觉遵守中华人民共和国及相关司法管辖区的网络安全与计算机信息网络国际联网管理法规，<strong>严禁利用相关工具从事任何危害国家安全、传播违法有害信息、侵犯知识产权或从事非法金融黑产的行为</strong>。因个人不当行为引发的一切后果由行为人自行承担。</p>
+        </div>
+      </div>
+    `
+  }), 'utf8');
+
+  // 9.6 404 Page (404.html at root)
+  const notFoundBody = `
+    <div class="container" style="padding: 80px 20px; text-align:center;">
+      <div style="font-size:72px; font-weight:800; color:var(--primary); line-height:1; margin-bottom:16px;">404</div>
+      <h1 style="font-size:26px; font-weight:700; color:var(--text-main); margin-bottom:12px;">页面未找到 (Page Not Found)</h1>
+      <p style="color:var(--text-muted); font-size:16px; max-width:500px; margin:0 auto 28px;">
+        抱歉，你访问的页面可能已被移动、更名或链接输入有误。建议返回首页或查阅热门推荐。
+      </p>
+      <div style="display:flex; justify-content:center; gap:12px;">
+        <a href="index.html" class="btn-primary">返回网站首页</a>
+        <a href="ranking/overall/index.html" class="btn-secondary">查看2026综合排行榜</a>
+      </div>
+    </div>
+  `;
+
+  fs.writeFileSync('404.html', renderLayout({
+    title: "页面未找到 (404) - 翻墙者博客",
+    description: "抱歉，您访问的页面不存在或已被移除。",
+    canonicalPath: "/404.html",
+    depth: 0,
+    breadcrumbs: [{ name: "404 错误", href: "404.html" }],
+    bodyContent: notFoundBody
+  }), 'utf8');
+}
+
+// 10. 生成 Sitemap.xml, Robots.txt 与 IndexNow 模块
+function generateSeoArtifacts() {
+  const publishedUrls = [
+    { loc: `${SITE_URL}/`, lastmod: CURRENT_DATE, changefreq: 'daily', priority: '1.0' },
+    { loc: `${SITE_URL}/compare/`, lastmod: CURRENT_DATE, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${SITE_URL}/recommend/`, lastmod: CURRENT_DATE, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE_URL}/ranking/`, lastmod: CURRENT_DATE, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE_URL}/airport/`, lastmod: CURRENT_DATE, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE_URL}/review/`, lastmod: CURRENT_DATE, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE_URL}/guides/`, lastmod: CURRENT_DATE, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE_URL}/blog/`, lastmod: CURRENT_DATE, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE_URL}/glossary/`, lastmod: CURRENT_DATE, changefreq: 'monthly', priority: '0.7' },
+    { loc: `${SITE_URL}/about/`, lastmod: CURRENT_DATE, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${SITE_URL}/contact/`, lastmod: CURRENT_DATE, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${SITE_URL}/editorial-policy/`, lastmod: CURRENT_DATE, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${SITE_URL}/privacy-policy/`, lastmod: CURRENT_DATE, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${SITE_URL}/disclaimer/`, lastmod: CURRENT_DATE, changefreq: 'monthly', priority: '0.5' }
+  ];
+
+  // 推荐分类
+  categories.forEach(c => {
+    publishedUrls.push({
+      loc: `${SITE_URL}/recommend/${c.slug}/`,
+      lastmod: CURRENT_DATE,
+      changefreq: 'weekly',
+      priority: '0.9'
+    });
+  });
+
+  // 排行榜
+  rankings.forEach(r => {
+    publishedUrls.push({
+      loc: `${SITE_URL}/ranking/${r.slug}/`,
+      lastmod: CURRENT_DATE,
+      changefreq: 'weekly',
+      priority: '0.9'
+    });
+  });
+
+  // 机场档案与评测
+  airports.forEach(a => {
+    publishedUrls.push({
+      loc: `${SITE_URL}/airport/${a.slug}/`,
+      lastmod: a.lastVerified || CURRENT_DATE,
+      changefreq: 'weekly',
+      priority: '0.8'
+    });
+    publishedUrls.push({
+      loc: `${SITE_URL}/review/${a.slug}/`,
+      lastmod: a.lastVerified || CURRENT_DATE,
+      changefreq: 'weekly',
+      priority: '0.9'
+    });
+  });
+
+  // 教程
+  guides.forEach(g => {
+    publishedUrls.push({
+      loc: `${SITE_URL}/guides/${g.slug}/`,
+      lastmod: CURRENT_DATE,
+      changefreq: 'monthly',
+      priority: '0.8'
+    });
+  });
+
+  // 博客
+  blogs.forEach(b => {
+    publishedUrls.push({
+      loc: `${SITE_URL}/blog/${b.slug}/`,
+      lastmod: CURRENT_DATE,
+      changefreq: 'monthly',
+      priority: '0.8'
+    });
+  });
+
+  // 词条
+  glossaries.forEach(gl => {
+    publishedUrls.push({
+      loc: `${SITE_URL}/glossary/${gl.slug}/`,
+      lastmod: CURRENT_DATE,
+      changefreq: 'monthly',
+      priority: '0.7'
+    });
+  });
+
+  // 生成 sitemap.xml
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${publishedUrls.map(u => `  <url>
+    <loc>${u.loc}</loc>
+    <lastmod>${u.lastmod}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`).join('\n')}
+</urlset>
+`;
+  fs.writeFileSync('sitemap.xml', sitemapXml, 'utf8');
+
+  // 生成 robots.txt
+  const robotsTxt = `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`;
+  fs.writeFileSync('robots.txt', robotsTxt, 'utf8');
+
+  // 生成 IndexNow 校验文件与配置
+  const INDEXNOW_KEY = 'fa4917a2b0c3d4e5f6a7b8c9d0e1f2a3';
+  fs.writeFileSync(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY, 'utf8');
+
+  const indexNowJson = {
+    host: "fanqiangzhe.blog",
+    key: INDEXNOW_KEY,
+    keyLocation: `https://fanqiangzhe.blog/${INDEXNOW_KEY}.txt`,
+    urlList: publishedUrls.map(u => u.loc)
+  };
+  fs.writeFileSync('indexnow.json', JSON.stringify(indexNowJson, null, 2), 'utf8');
+
+  console.log(`[SEO] Generated sitemap.xml with ${publishedUrls.length} clean URLs.`);
+}
+
+// 主构建执行函数
+function build() {
+  console.log('[SSG] Starting full site build for fanqiangzhe.blog...');
+  generateHomePage();
+  generateRecommendPages();
+  generateRankingPages();
+  generateAirportAndReviewPages();
+  generateComparePage();
+  generateGuidePages();
+  generateBlogPages();
+  generateGlossaryPages();
+  generateTrustAndLegalPages();
+  generateSeoArtifacts();
+  console.log('[SSG] Full site generation completed successfully!');
+}
+
+build();

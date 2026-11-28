@@ -1,0 +1,24 @@
+{
+  "name": "fanqiangzhe-blog",
+  "version": "1.0.0",
+  "description": "2026中文机场博客与Bing SEO专业资讯系统 - 翻墙者博客",
+  "scripts": {
+    "build": "node generator.js",
+    "test": "node scripts/validate-content.js && node scripts/check-links.js && node scripts/audit-seo.js",
+    "audit": "node scripts/audit-seo.js",
+    "check-links": "node scripts/check-links.js",
+    "validate": "node scripts/validate-content.js",
+    "indexnow": "node scripts/indexnow.js"
+  },
+  "keywords": [
+    "机场推荐",
+    "性价比机场",
+    "梯子推荐",
+    "vpn",
+    "vpn推荐",
+    "vpn机场",
+    "vpn节点"
+  ],
+  "author": "翻墙者博客技术团队",
+  "license": "MIT"
+}

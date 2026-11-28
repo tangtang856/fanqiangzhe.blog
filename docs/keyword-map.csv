@@ -1,0 +1,28 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,商业调研与选型,https://fanqiangzhe.blog/,首页,P0,2026专业机场推荐与梯子节点测评指南 - 翻墙者博客,2026 专业优质机场推荐与网络加速指南
+梯子推荐,商业调研与选型,https://fanqiangzhe.blog/,首页,P0,2026专业机场推荐与梯子节点测评指南 - 翻墙者博客,2026 专业优质机场推荐与网络加速指南
+性价比机场,价格敏感型选型,https://fanqiangzhe.blog/ranking/value/,排行榜,P0,2026高性价比机场排行榜 - 每GB单价与实用套餐测算,2026 高性价比机场节点排行榜（按GB单价测算）
+机场节点,技术选型与协议指南,https://fanqiangzhe.blog/recommend/stable/,推荐专题,P0,2026稳定机场节点与专线加速方案推荐 - 翻墙者博客,2026 稳定优先机场节点推荐：低延迟与防失联专线
+vpn,概念认知与对比,https://fanqiangzhe.blog/blog/vpn-vs-airport/,深度指南,P1,传统VPN与现代机场节点有何区别？哪种更好用？ - 翻墙者博客,传统 VPN 与现代机场节点（Shadowsocks/Clash）深度区别对比
+vpn推荐,通用选型与替代方案,https://fanqiangzhe.blog/recommend/beginner/,推荐专题,P1,新手友好型VPN与机场节点入门推荐 - 翻墙者博客,新手小白入坑推荐：稳定易用、免折腾的翻墙与网络节点方案
+vpn机场,技术融合选型,https://fanqiangzhe.blog/ranking/overall/,排行榜,P1,2026年综合机场评测与VPN节点总榜 - 翻墙者博客,2026 年综合机场与网络节点综合榜单
+vpn节点,网络线路与流媒体,https://fanqiangzhe.blog/recommend/streaming/,推荐专题,P1,4K流媒体与全解锁VPN机场节点精选 - 翻墙者博客,2026 4K 流媒体与海外内容解锁专线机场节点推荐
+低预算机场,价格敏感,https://fanqiangzhe.blog/recommend/budget/,推荐专题,P1,平价低预算机场推荐 - 便宜且可用的月付方案,平价与低预算机场推荐：月付百元以内的靠谱备用节点
+高端专线机场,高可靠需求,https://fanqiangzhe.blog/recommend/premium/,推荐专题,P1,高端专线机场推荐 - 企业级IPLC与IEPL独立节点,高端 IPLC 专线机场精选：企业级跨境专线体验
+ChatGPT机场,AI工具支持,https://fanqiangzhe.blog/recommend/ai/,推荐专题,P1,ChatGPT与Claude原生可用AI机场节点推荐,2026 AI 工具专用原生住宅IP与免验证机场推荐
+稳定性排行榜,高可用需求,https://fanqiangzhe.blog/ranking/stable/,排行榜,P1,2026年全网高稳定性机场节点排行榜,2026 高可用度与长效稳定机场榜单
+低预算排行榜,学生与备用需求,https://fanqiangzhe.blog/ranking/budget/,排行榜,P1,学生党与平价预算机场节点排行榜,百元以内平价与低预算机场榜单
+机场横向对比,决策对比,https://fanqiangzhe.blog/compare/,工具页,P1,机场参数横向对比工具 - 翻墙者博客,机场多维度参数横向对比工具
+Windows客户端配置,操作教程,https://fanqiangzhe.blog/guides/windows/,操作教程,P1,Windows平台Clash Verge与Sing-box配置使用教程,Windows 客户端使用教程：从订阅导入到日常加速
+Android客户端配置,操作教程,https://fanqiangzhe.blog/guides/android/,操作教程,P1,Android平台Clash与v2rayNG配置全攻略,Android 安卓客户端配置与节点更新操作指南
+iOS客户端配置,操作教程,https://fanqiangzhe.blog/guides/ios/,操作教程,P1,iOS平台Shadowrocket与Quantumult X使用教程,iOS 平台小火箭（Shadowrocket）与代理软件配置指引
+macOS客户端配置,操作教程,https://fanqiangzhe.blog/guides/macos/,操作教程,P1,macOS平台Clash Verge与Surge使用指南,macOS 平台网络代理与客户端配置完整手册
+IPLC专线百科,概念科普,https://fanqiangzhe.blog/glossary/iplc/,知识百科,P2,什么是IPLC专线？与普通公网中继有何区别？,什么是 IPLC 跨境专线？网络原理与优势全面解析
+BGP中继百科,概念科普,https://fanqiangzhe.blog/glossary/transit/,知识百科,P2,什么是BGP中继入口？多线接入原理解析,BGP 中继入口解析：智能选路与公网中转核心机制
+节点倍率百科,计费科普,https://fanqiangzhe.blog/glossary/multiplier/,知识百科,P2,什么是机场节点倍率？流量如何扣除与避坑,机场节点倍率详解：0.1倍率到3倍率的扣量逻辑
+订阅链接百科,安全与配置,https://fanqiangzhe.blog/glossary/sub-link/,知识百科,P2,什么是机场订阅链接？如何安全保管与转换,什么是节点订阅链接（Sub Link）？防泄漏与安全规范
+Shadowsocks协议百科,技术科普,https://fanqiangzhe.blog/glossary/shadowsocks/,知识百科,P2,Shadowsocks协议发展史与现代加密变种,Shadowsocks（SS）协议解析：经典架构与演进
+如何挑选机场,新手决策,https://fanqiangzhe.blog/blog/how-to-choose-airport/,深度指南,P1,2026年如何科学挑选适合自己的机场节点？避坑指南,新手如何科学选择机场节点？避免跑路与踩坑的6大维度
+主流客户端横向对比,软件评测,https://fanqiangzhe.blog/blog/clash-verge-rev-guide/,深度指南,P2,2026年主流翻墙代理客户端横评（Clash/Sing-box/Surge）,2026 主流代理客户端横向对比评测与选型建议
+跨国专线对比,技术分析,https://fanqiangzhe.blog/blog/iplc-vs-bgp-transit/,深度指南,P2,IPLC专线 vs IEPL vs BGP中继全方位深度技术拆解,IPLC 专线 vs IEPL 专线 vs BGP 中继：网络架构与成本真相
+现代代理协议横评,协议科普,https://fanqiangzhe.blog/blog/protocol-comparison-shadowsocks-vless-hysteria/,深度指南,P2,主流代理协议横评：SS、VLESS、Trojan与Hysteria2,2026 代理协议横评：Shadowsocks、VLESS、Trojan与Hysteria2
