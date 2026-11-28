@@ -254,7 +254,7 @@ function renderAirportCard(airport, rel) {
   const badgeText = airport.testStatus === 'tested' ? '已实际核验' : (airport.testStatus === 'official-data' ? '官方公开资料' : '尚未核实');
 
   const couponHtml = airport.coupon ? `
-    <span class="badge-tag" style="background-color:#fff1f2; color:#be123c; border:1px solid #fecdd3; font-weight:700;">券: ${airport.coupon}</span>
+    <span class="badge-tag" style="background-color:rgba(244,63,94,0.18); color:#fda4af; border:1px solid rgba(251,113,133,0.35); font-weight:700;">券: ${airport.coupon}</span>
   ` : '';
 
   return `
@@ -476,10 +476,10 @@ function generateHomePage() {
       </section>
 
       <!-- Section 7: 横向比较入口 -->
-      <section style="background:#ffffff; border:1px solid var(--border-color); border-radius:var(--radius-md); padding:32px; margin:48px 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+      <section style="background:var(--bg-card); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:32px; margin:48px 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; box-shadow:var(--shadow-md);">
         <div style="max-width:600px;">
           <h2 style="font-size:22px; font-weight:800; color:var(--text-main); margin-bottom:8px;">想在两家或多家机场之间做决断？</h2>
-          <p style="color:var(--text-muted); font-size:15px; margin:0;">使用我们的纯原生横向对比工具，支持同时对比 2 至 4 家机场的价格、单GB单价、支持协议、节点覆盖及设备上限。</p>
+          <p style="color:var(--text-muted); font-size:15px; margin:0; line-height:1.6;">使用我们的纯原生横向对比工具，支持同时对比 2 至 4 家机场的价格、单GB单价、支持协议、节点覆盖及设备上限。</p>
         </div>
         <a href="${rel}compare/index.html" class="btn-primary" style="padding:12px 28px;">进入机场横向比较系统 &rarr;</a>
       </section>
@@ -1029,10 +1029,10 @@ function generateAirportAndReviewPages() {
 
     // 优惠券模块
     const couponBox = a.coupon ? `
-      <div class="alert-box" style="background:#fff1f2; border-color:#fecdd3; color:#9f1239; margin:20px 0;">
+      <div class="alert-box" style="background:rgba(244,63,94,0.12); border:1px solid rgba(251,113,133,0.3); color:#fecdd3; margin:20px 0;">
         <span style="font-weight:bold; font-size:15px;">专属优惠码：</span>
-        <code style="background:#ffe4e6; padding:3px 8px; border-radius:4px; font-weight:800; font-size:16px;">${a.coupon}</code>
-        <span style="font-size:13px; margin-left:8px;">（在官网结账页面输入此券码即可享受折上优惠）</span>
+        <code style="background:rgba(244,63,94,0.25); color:#ffffff; padding:3px 8px; border-radius:4px; font-weight:800; font-size:16px;">${a.coupon}</code>
+        <span style="font-size:13px; margin-left:8px; color:var(--text-muted);">（在官网结账页面输入此券码即可享受折上优惠）</span>
       </div>
     ` : '';
 
@@ -1332,7 +1332,7 @@ function generateAirportAndReviewPages() {
                         <td>${p.traffic}</td>
                         <td>${p.billingCycle}</td>
                         <td>${unit}</td>
-                        <td><span class="badge-tag" style="background:#f0fdf4; color:#166534; border:1px solid #bbf7d0;">${rec}</span></td>
+                        <td><span class="badge-tag badge-tested">${rec}</span></td>
                       </tr>
                     `;
                   }).join('')}
